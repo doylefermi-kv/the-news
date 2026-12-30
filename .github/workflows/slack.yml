@@ -1,0 +1,49 @@
+name: Slack
+
+# Posts an edition's PDF to Slack. paper.yml calls this once per new edition; run it by hand to repost.
+on:
+  workflow_call:
+    secrets:
+      SLACK_BOT_TOKEN:
+        required: false
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Edition to post, as YYYY-MM-DD (blank for the latest)
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      CHANNEL: ${{ vars.SLACK_CHANNEL_ID }}
+      DATE: ${{ inputs.date }}
+    steps:
+      - name: Check setup
+        id: setup
+        run: |
+          if [ -n "$SLACK_BOT_TOKEN" ] && [ -n "$CHANNEL" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Slack is not set up: add the SLACK_BOT_TOKEN secret and the SLACK_CHANNEL_ID variable."; fi
+
+      - uses: actions/checkout@v7
+        if: steps.setup.outputs.ready
+        with:
+          ref: main # the edition was committed after this run started
+
+      - name: Write the message
+        if: steps.setup.outputs.ready
+        run: bash .github/slack-message.sh > slack.json
+
+      - name: Post the PDF
+        if: steps.setup.outputs.ready
+        uses: slackapi/slack-github-action@v4
+        with:
+          errors: true
+          method: files.uploadV2
+          token: ${{ secrets.SLACK_BOT_TOKEN }}
+          payload-file-path: slack.json

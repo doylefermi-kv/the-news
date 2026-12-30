@@ -21,6 +21,10 @@ To change what the paper covers, edit `src/config.ts`: feeds, tracked projects, 
 2. Add the repository secrets `LLM_API_BASE` and `LLM_API_KEY` (any Anthropic-compatible endpoint). Optionally set the variable `LLM_MODEL`.
 3. Actions > Paper > Run workflow.
 
+### Slack (optional)
+
+Each new edition's PDF can be posted to a channel by `.github/workflows/slack.yml`. Create a Slack app with the `files:write` bot scope, install it, invite it to the channel, then add the secret `SLACK_BOT_TOKEN` and the variable `SLACK_CHANNEL_ID`. Run the Slack workflow by hand to post or repost any edition.
+
 ## Running it locally
 
 Needs Node 24+ and Google Chrome (for the PDF).
