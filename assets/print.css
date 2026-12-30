@@ -1,0 +1,29 @@
+@page { size: A4; margin: 13mm 13mm 15mm; @bottom-left { content: "The News"; font: 8pt "Libre Franklin"; color: #444; } @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Libre Franklin"; color: #444; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color: #111; font: 9.4pt/1.38 "Newsreader", serif; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: "Libre Caslon Condensed", serif; font-weight: 600; line-height: 1.05; text-wrap: balance; break-after: avoid; }
+small { display: block; }
+.masthead { text-align: center; } .name { font: 700 63pt/.9 "UnifrakturCook"; }
+.masthead p { display: flex; justify-content: space-between; margin-top: 9pt; padding: 4pt 0; border-block: .6pt solid #111; font: 500 8pt "Libre Franklin"; }
+.summary { padding: 7pt 0; border-bottom: 2.4pt double #111; margin-bottom: 11pt; font-size: 10.8pt; text-align: center; text-wrap: balance; }
+.lead h1 { font-size: 34pt; text-align: center; } .lead > .deck { font-size: 12pt; text-align: center; text-wrap: balance; }
+.deck { color: #444; margin-top: 4pt; font-size: 10.4pt; line-height: 1.28; break-after: avoid; }
+.body { margin-top: 6pt; hyphens: auto; orphans: 3; widows: 3; } .body p + p { text-indent: 1.2em; }
+.lead .body { columns: 3; column-gap: 14pt; column-rule: .4pt solid #999; margin-top: 9pt; }
+.body .why, .body .sources { text-indent: 0; margin-top: 5pt; break-inside: avoid; text-align: left; } .why { border-top: .4pt solid #999; padding-top: 4pt; } .why b { font: 700 8pt "Libre Franklin"; }
+.sources, .meta, .ref, .briefs a { font: 7.6pt/1.35 "Libre Franklin"; color: #444; hyphens: none; } .sources a, .meta a { text-decoration: underline; text-decoration-color: #aaa; }
+.label { font: 700 9pt "Libre Franklin"; border-top: 1.6pt solid #111; padding-top: 4pt; margin-bottom: 6pt; }
+.inside { margin-top: 12pt; break-inside: avoid; } .inside ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3pt 14pt; } h1, h2, h3 { break-inside: avoid; }
+.inside li { padding-bottom: 6pt; line-height: 1.2; } .inside b { font: 600 11.5pt/1.1 "Libre Caslon Condensed"; } .inside span { display: block; font: 7.6pt/1.5 "Libre Franklin"; color: #444; }
+.briefs { break-inside: avoid; columns: 3; column-gap: 14pt; } .briefs h2 { column-span: all; } .briefs p { font-size: 9pt; line-height: 1.32; margin-bottom: 5pt; break-inside: avoid; }
+.page-two { margin-top: 14pt; } .sheet { margin-top: 20pt; } .sheet-title { break-after: avoid; font-size: 27pt; text-align: center; padding-bottom: 5pt; border-bottom: 2.4pt double #111; margin-bottom: 11pt; }
+.columns { columns: 3; column-gap: 14pt; column-rule: .4pt solid #999; } .columns .story { padding-bottom: 13pt; } .columns h2 { font-size: 17pt; }
+.desk { margin-top: 12pt; } table { width: 100%; border-collapse: collapse; line-height: 1.32; } tr { break-inside: avoid; }
+th, td { text-align: left; vertical-align: top; padding: 4.5pt 10pt 4.5pt 0; border-bottom: .4pt solid #aaa; } thead th { font: 500 7.8pt "Libre Franklin"; color: #444; border-color: #111; }
+tbody th { font: 650 8.4pt/1.4 "Libre Franklin"; width: 100pt; overflow-wrap: anywhere; } .group { break-after: avoid; } .group th { font: 600 14pt "Libre Caslon Condensed"; padding-top: 11pt; border-color: #111; }
+.num { font: 8.2pt/1.45 "Libre Franklin"; white-space: nowrap; } td small, th small { font: 7.4pt/1.4 "Libre Franklin"; color: #444; } td strong { font: 650 8.2pt "Libre Franklin"; } .flag { color: #a3161f; }
+code { font: .84em ui-monospace, Menlo, monospace; }
+thead th { white-space: nowrap; }
+.back { display: grid; grid-template-columns: 3fr 2fr; gap: 18pt; } .repos { list-style: none; } .repos li, .talk { break-inside: avoid; padding-bottom: 9pt; } .back h3 { font-size: 14pt; } .back p { margin-top: 2pt; }
+.colophon { margin-top: 12pt; padding-top: 5pt; border-top: .6pt solid #111; font: 7.6pt/1.45 "Libre Franklin"; color: #444; }

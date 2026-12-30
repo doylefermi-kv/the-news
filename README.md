@@ -1,0 +1,36 @@
+# The News
+
+A daily newspaper about building with AI: agent engineering, AI SDLC, security, models, voice and generative media. Collected, written, printed and published by one GitHub Actions workflow.
+
+**https://doylefermi-kv.github.io/the-news/**
+
+Monday to Friday is a daily edition. Saturday looks back on the week. There is no Sunday paper.
+
+## How an edition is made
+
+1. **Collect** (`src/collect.ts`): RSS feeds, Hacker News, GitHub releases, GitHub advisories, CISA's exploited list, OpenRouter and Hugging Face for new models, and GitHub search, from where the last edition stopped. A source that fails is skipped and named in the footer.
+2. **Edit** (`src/edit.ts`): the model plans the paper from headlines, then each desk writes from the full article text. The model only refers to items by id, so it cannot invent a link. Any number that is not in the source goes back for correction, then gets cut.
+3. **Print** (`src/render.ts`, `src/pdf.ts`): static HTML pages and an A4 PDF.
+4. **Publish** (`.github/workflows/paper.yml`): commits the edition to `editions/` and deploys to GitHub Pages. If anything fails, yesterday's paper stays up.
+
+To change what the paper covers, edit `src/config.ts`: feeds, tracked projects, sections and the reader description.
+
+## Setup
+
+1. Settings > Pages > Source: **GitHub Actions**.
+2. Add the repository secrets `LLM_API_BASE` and `LLM_API_KEY` (any Anthropic-compatible endpoint). Optionally set the variable `LLM_MODEL`.
+3. Actions > Paper > Run workflow.
+
+## Running it locally
+
+Needs Node 24+ and Google Chrome (for the PDF).
+
+```sh
+npm install
+cp .env.example .env    # then fill it in
+npm run all             # edition, site and PDF
+npm run serve           # http://localhost:4173
+npm test
+```
+
+`npm run edition -- --force` redoes today. `--weekend` forces a week-in-review.

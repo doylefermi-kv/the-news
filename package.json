@@ -1,0 +1,31 @@
+{
+  "name": "the-news",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "edition": "node --env-file-if-exists=.env src/edition.ts",
+    "build": "node src/build.ts --expect-pdf",
+    "pdf": "node src/pdf.ts",
+    "all": "npm run edition && npm run build && npm run pdf",
+    "serve": "npx --yes serve@14 dist -l 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource-variable/libre-caslon-condensed": "^6.0.1",
+    "@fontsource-variable/libre-franklin": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
+    "@fontsource/unifrakturcook": "^6.0.0",
+    "fast-xml-parser": "^5.12.2",
+    "playwright-core": "^1.66.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

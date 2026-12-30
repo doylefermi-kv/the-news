@@ -1,0 +1,69 @@
+name: Paper
+
+on:
+  schedule:
+    # 06:17 IST, Monday to Saturday. Off the hour, when GitHub's queue is shorter.
+    - cron: "47 0 * * 1-6"
+    # 08:17 IST. Only does anything if the first run failed or never started.
+    - cron: "47 2 * * 1-6"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Redo today's edition even if it is already out
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["src/**", "assets/**", "package*.json", ".github/workflows/paper.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: paper
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+
+      - name: Write today's edition
+        if: github.event_name != 'push'
+        run: npm run edition -- ${{ inputs.force && '--force' || '' }}
+        env:
+          LLM_API_BASE: ${{ secrets.LLM_API_BASE }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'sonnet' }}
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - run: npm run build
+      - run: npm run pdf
+      - run: npm test
+
+      - name: Keep the edition
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editions data
+          git diff --cached --quiet || { git commit -m "Edition $(TZ=Asia/Kolkata date +%F)" && git pull --rebase && git push; }
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v5

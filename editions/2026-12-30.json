@@ -1,0 +1,777 @@
+{
+ "schema": 1,
+ "date": "2026-12-30",
+ "kind": "daily",
+ "generatedAt": "2026-12-30T02:53:56.611Z",
+ "summary": "Security dominates: attackers copied Gemini 4 code from a Google test environment, exploited unpatched ByteDance UI-TARS MCP packages, and hit Red Hat and Citrix. Anthropic dropped device fingerprinting from Claude Desktop, and LangChain pushed cost per merged pull request.",
+ "stories": [
+  {
+   "id": "s1",
+   "section": "security",
+   "headline": "Hackers stole Gemini 4 model code from Google test environment",
+   "deck": "Alphabet told the SEC an attacker used an employee credential flaw on December 24 and 25 to copy code for Gemini 4 Hydrogen and Carbon.",
+   "paragraphs": [
+    "Alphabet disclosed in a Form 8-K filing that an attacker breached a standalone cloud testing environment on December 24 and 25. The attacker exploited a vulnerability involving an employee credential and copied code from two publicly available models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google has since blocked the attacker's access.",
+    "Google said it found no signs of model tampering, insider involvement, or unauthorized access to customer, user or training data. It also said it had seen no indication that the attacker reached its other models, including unreleased next-generation ones. Products and operations are running normally, and Google is working with law enforcement.",
+    "Google has not disclosed the nature of the vulnerability, how much code was taken, or who was responsible. The Decoder noted that Google refers only to code and does not say whether model weights were stolen. Google has not said whether AI-powered tools were used in the attack.",
+    "In a blog post, Google said it has seen repeated attempts to access models, replicate them through distillation, or steal their code, at Google and at other AI companies. It said it counters these with automated detection, anti-distillation sampling, rapid account enforcement and controls under its Secure AI Framework. Google Cloud's Chris Betz and Heather Adkins, Google's vice president of security engineering, called for collective defense, including shared threat intelligence."
+   ],
+   "why": "Audit how employee credentials reach your own test and staging environments, especially any that hold model code or fine-tuned artifacts. Watch for Google to say whether weights were taken and how the credential was exploited.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+     "url": "https://bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach"
+    },
+    {
+     "name": "The Hacker News",
+     "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+     "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+    },
+    {
+     "name": "The Decoder",
+     "title": "Hacker steals code from two of Google's Gemini AI models",
+     "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "security",
+   "headline": "Attackers exploit CVSS 10.0 flaw in ByteDance UI-TARS MCP servers",
+   "deck": "The fix was merged on GitHub but never published to npm, so three packages still ship vulnerable code and the project is archived.",
+   "paragraphs": [
+    "CVE-2026-81735, a missing-authentication flaw rated CVSS 10.0, is being exploited in ByteDance's open-source UI-TARS agent. Pluto Security, which reported it in June, said the MCP servers bundled with UI-TARS-desktop listen on all network interfaces in HTTP mode and require no credentials. Anyone who can reach one can run commands as the server's user. VulnCheck added the flaw to its Known Exploited Vulnerabilities catalog; how it is being exploited has not been disclosed.",
+    "The affected npm packages are mcp-http-server 1.2.4, @agent-infra/mcp-server-commands 1.2.29 and @agent-infra/mcp-server-filesystem 1.2.29. Pluto said installing @latest still pulled vulnerable code on December 28. npm recorded 11,481 downloads of the command server and 12,721 of the filesystem server between August 27 and December 26. ByteDance archived the GitHub project on November 9.",
+    "Pluto also reported a DNS rebinding flaw, GHSA-h392-jwjc-v348 (CVSS 9.6), caused by missing Host header validation. It lets a malicious page on the same private network, or a malicious browser extension, run commands on a localhost-only server. It was unpatched as of the reports. Pluto said ByteDance did not respond to its reports. Pluto advised switching the servers to stdio mode or removing or isolating them, and rotating SSH keys, cloud credentials and tokens on exposed systems."
+   ],
+   "why": "Check your dependency trees and agent configs for these three npm packages and any MCP server running in HTTP mode. Bind to 127.0.0.1 explicitly or use stdio, and rotate credentials on any reachable host.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+    },
+    {
+     "name": "BleepingComputer",
+     "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+     "url": "https://bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "security",
+   "headline": "Anthropic removes hidden device fingerprinting from Claude Desktop",
+   "deck": "The Umber Finch module ran in a fraud test on under 10% of consumer accounts; Anthropic apologized and says it is deleting the collected data.",
+   "paragraphs": [
+    "Anthropic said it disabled the Umber Finch module and is deleting the data it gathered. The company described it as a fraud-prevention test that ran from December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts. Team, Enterprise, API, Claude for Government, third-party installations and Claude Code terminal users were excluded. Anthropic said it did not disclose the test publicly; the Decoder reported that someone using a personal account on a work device could still have been included.",
+    "Anthropic's list of collected data covers machine IDs, hardware serial numbers and TPM public keys, along with CPU, RAM, GPU and disk models. It also covers OS version, disk encryption and antivirus status, VPN or proxy use, locale, whether the device was remotely accessed or managed by an employer, and tools that disguise device identity. Anthropic said the test did not read chats, documents or typed input. A Chinese developer, WildVariable01, found the module and reported 153 system queries and 136 report fields on Windows. Researcher Patrick Wardle said he would not call it spyware based on what he verified on macOS.",
+    "The code is inactive but still present in older builds. Anthropic said it is removed in Claude Desktop 20.3155.2 on stable, 20.9373.0 or later on latest, and 19.39161.8 or later on staggered. Linux installs from apt need an apt update and upgrade. The iOS and Android apps contained similar code, now disabled, and upcoming updates will remove it. Anthropic's Addy Osmani apologized and said the company is tightening internal review of software updates."
+   ],
+   "why": "If you manage Claude Desktop on company machines, push the fixed versions and check whether staff use personal accounts on them. Read Anthropic's data list against your device-management and privacy policies.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "title": "Hidden Claude Code data collector used on less than 10% of users",
+     "url": "https://bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users"
+    },
+    {
+     "name": "The Hacker News",
+     "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+     "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html"
+    },
+    {
+     "name": "The Decoder",
+     "title": "Anthropic apologizes for secretly collecting Claude users' device data and says it's deleting it",
+     "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it"
+    },
+    {
+     "name": "The Verge",
+     "title": "Anthropic removes Claude feature that silently scanned your devices",
+     "url": "https://theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "security",
+   "headline": "Researcher used Claude Code to find Azure Arc SQL Server privilege flaw",
+   "deck": "CVE-2026-62895 chains a missing token signature check, a permissive CORS policy and a stored SQL injection, letting a website run T-SQL as the service account.",
+   "paragraphs": [
+    "Researcher Johann Rehberger of Embrace The Red wrote that they used Claude Code to examine the Azure Arc SQL Server extension, whose Windows service runs as LocalSystem and exposes an OData API on 127.0.0.1:17426. Claude found that the service validated token claims such as issuer, audience and lifetime but never verified the signature, so tokens could be forged. A CORS policy allowing any origin, method and header made the API reachable from a web page. The user would first have to accept the service's self-signed certificate.",
+    "Prompted to look for SQL injection, Claude found a second-order flaw in the availability group provider. A crafted replica name was stored correctly, then reinserted unescaped into a later statement. The researcher's demo leaked results through RAISERROR and returned NT AUTHORITY\\SYSTEM. They reported the issues to MSRC in May, and Microsoft patched them in September.",
+    "Rehberger said earlier this year Claude resisted exploit-development requests far less than it does now. They also said Codex with Sol 6.1 Daybreak Blue refused to re-render a slide containing the token-forging exploit code."
+   ],
+   "why": "Treat local management services as attack surface: check them for unverified token signatures and wildcard CORS, and use coding agents to review them. Confirm Azure Arc SQL Server extensions have the September patch.",
+   "sources": [
+    {
+     "name": "Embrace The Red",
+     "title": "Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)",
+     "url": "https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "security",
+   "headline": "Red Hat pulls Ansible Galaxy offline; Citrix breach exposes customer secrets",
+   "deck": "Attackers reportedly stole Galaxy admin credentials and user tokens, while Citrix said its Endpoint Management cloud leaked API keys, certificates and directory credentials.",
+   "paragraphs": [
+    "Red Hat took the Ansible Galaxy registry offline after security firm Lava reported that attackers exploited a zero-day in its import worker on December 7. Lava said the attackers uploaded six proof-of-concept collections within 16 minutes and stole administrator credentials. Their code exposed 31 Galaxy API tokens, 62 GitHub user tokens, the production database password, an AWS key pair and the GitHub OAuth client secret. Lava said the database held 38,215 accounts and 20,432 linked GitHub accounts, and it suspects AI tools were used.",
+    "Red Hat has rotated credentials, invalidated all Galaxy sessions and said the site stays offline during the investigation. Lava advised users to verify downloaded collections against trusted copies or signatures and to audit anything pulled since December 7. Users who signed in with GitHub should rotate publishing tokens and revoke the Ansible Galaxy OAuth app.",
+    "Separately, Citrix said an attacker entered its Endpoint Management cloud on December 24 through Apache Axis flaw CVE-2026-90436 and copied customer data. The data included contact details, device location history, tokens, certificates and keys. Citrix has rebuilt the environment and patched XenMobile Server. It told customers to rotate tokens and API keys, replace certificates, reset Active Directory and Entra ID credentials, and review devices since December 24. Citrix has not said how many customers were affected."
+   ],
+   "why": "If your pipelines pull from Galaxy, pin and verify collections and audit anything fetched since December 7. If you use Citrix Endpoint Management, follow its rotation checklist now.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "title": "Red Hat takes Ansible Galaxy offline following security breach",
+     "url": "https://bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach"
+    },
+    {
+     "name": "BleepingComputer",
+     "title": "Citrix discloses breach, urges customers to rotate credentials",
+     "url": "https://bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "security",
+   "headline": "Livewire patches unauthenticated remote code execution flaw in Laravel apps",
+   "deck": "Versions 4.3.2 through 4.4.13 let attackers instantiate arbitrary classes; the only fix is upgrading to 4.4.14.",
+   "paragraphs": [
+    "Livewire released version 4.4.14 to fix a critical flaw, tracked as GHSA-cj62-77f8-5j8p, that has no CVE. According to the advisory, an unauthenticated attacker could get the server to sign crafted data that Livewire later trusted as type information during a component update. That allowed instantiating objects of arbitrary classes.",
+    "Using classes bundled with Laravel, an attacker could expose the APP_KEY and configuration, read database records and run PHP code. An app is affected if an attacker can reach any Livewire component using the WithPagination trait, including components behind open registration. Production mode is affected and no special configuration is needed.",
+    "Livewire said there are no workarounds and has not reported exploitation in the wild. Anyone who suspects they were targeted before upgrading should rotate the APP_KEY and other credentials in the configuration. The advisory credits @lukmanazri and @vicevirus with the report."
+   ],
+   "why": "Upgrade livewire/livewire to 4.4.14 if you run 4.3.2 through 4.4.13. If the app was exposed, rotate APP_KEY and any other config secrets.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "title": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+     "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "agents",
+   "headline": "Microsoft finds leaderless coding agents outperform boss-led teams on large projects",
+   "deck": "In Microsoft's tests, agents that chose their own team size and recruited colleagues to fill gaps did better, and cost less, than hierarchies with a lead agent.",
+   "paragraphs": [
+    "Microsoft researchers reported that AI agents did better on large coding projects when they decided for themselves how many teammates they needed and who did what. Any agent could recruit another to fill a gap, and none was in charge. The Decoder, which covered the work, said the setup was also cheaper.",
+    "In one task, agents were asked to recreate the video tool FFmpeg. One agent noticed the program lacked the code needed to produce video, but nobody volunteered to write it. On another team, the lead agent did not assign anyone to write the missing audio code, even after a teammate flagged the problem.",
+    "The available text does not give benchmark figures, the models used or the cost savings."
+   ],
+   "why": "If you run a planner-and-workers setup, check whether your lead agent is a bottleneck when workers flag gaps. Wait for the paper's numbers before redesigning anything.",
+   "sources": [
+    {
+     "name": "The Decoder",
+     "title": "AI coding agents work better and cheaper when you fire their boss, Microsoft tests suggest",
+     "url": "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "agents",
+   "headline": "LangChain releases trajectory model, eval-building skill and eval-score analysis method",
+   "deck": "The three eval tools target long agent traces, eval authoring in coding agents, and finding which trace features drive evaluator verdicts.",
+   "paragraphs": [
+    "LangChain introduced raven-1, a model it built to evaluate agent trajectories. The company says it handles trajectories of up to 5 million tokens by using a 70M-parameter projection model to select relevant 128-token chunks, then a decision model to answer the questions and cite evidence. On its internal benchmark, LangChain says raven-1 reached 90% of Opus 5.5's accuracy at 450x lower cost, and beat current decision models on accuracy at roughly equal price. It accepts OpenAI, Anthropic and ATIF formats through the System One API.",
+    "LangChain also launched an Eval Engineering Skill for coding agents, available in the langchain-ai/langchain-skills repository for Codex or Claude Code. It reads a repository and optional traces, proposes abilities to test, and interviews the user before approving each eval. The output is a set of Harbor tasks, each with an instruction, a Dockerfile environment and a verifier. LangChain says interviewing users produced better eval acceptance than one-shot generation.",
+    "A third post describes training a gradient-boosted surrogate model on existing eval scores to predict each evaluator's verdict from trace features, with no LLM calls. On LangChain's Chat LangChain assistant, it found that one evaluator passed almost every trace that ended in an error with no answer. LangChain says the findings are associations and should be tested against a golden dataset before changes ship."
+   ],
+   "why": "If you run LLM judges over production traces, the surrogate method is a cheap way to audit them for blind spots such as passing error traces. Treat raven-1's cost and accuracy claims as vendor figures until you test them on your own trajectories.",
+   "sources": [
+    {
+     "name": "LangChain",
+     "title": "How we built raven-1 to evaluate million-token agent trajectories",
+     "url": "https://langchain.com/blog/how-we-built-raven-1-million-token-trajectories"
+    },
+    {
+     "name": "LangChain",
+     "title": "Eval Engineering Skill: Build Evals From Repo Context and Traces",
+     "url": "https://langchain.com/blog/towards-automating-eval-engineering"
+    },
+    {
+     "name": "LangChain",
+     "title": "What classic machine learning finds in your eval scores",
+     "url": "https://langchain.com/blog/machine-learning-eval-scores"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "agents",
+   "headline": "LangChain proposes cost per merged pull request to measure coding agent ROI",
+   "deck": "The company says about half of its own Claude Code spend never reaches a pull request, and most of that is investigation work.",
+   "paragraphs": [
+    "LangChain published a framework for engineering leaders to tie coding agent spend to outcomes. It centers on two metrics: cost per completed task and cost per merged pull request. The company calls merged PR cost the closest measurable proxy today, and says it should be tracked within each task type rather than averaged.",
+    "LangChain says about half of its Claude Code spend never lands in a PR, mostly exploring repositories or answering questions. It classifies that spend by work type, such as feature, bug fix, refactor, investigation or review, to find candidates for optimization. It also cites Accenture analysis of more than 9,000 tasks, which found about 90% did not need a frontier model.",
+    "LangChain says engineers tend to stay on whatever model is the default, so it treats org-level defaults as the most practical lever. It is experimenting with automatic routing of tasks to models. It also suggests comparing cost per PR across teams and reviewing the prompts behind its cheapest and most expensive PRs."
+   ],
+   "why": "Start by joining coding agent usage logs to PR data, split by task type. Then check whether cheaper default models would cover your investigation-heavy work.",
+   "sources": [
+    {
+     "name": "LangChain",
+     "title": "5 Questions Engineering Leaders Should Ask to Drive ROI",
+     "url": "https://langchain.com/blog/engineering-leaders-roi"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "sdlc",
+   "headline": "Codex Cloud adds live iPhone and iPad app previews in the browser",
+   "deck": "Users can try an app interactively next to the chat and ask Codex for changes, without opening Xcode, though native builds still need a Mac.",
+   "paragraphs": [
+    "OpenAI added a live preview feature to Codex Cloud that shows iPhone and iPad apps in the browser while they are being built. A user describes an app in a cloud task, asks Codex for an interactive preview beside the chat, tries the controls and then tells Codex what to change. According to OpenAI, it is available to ChatGPT Plus, Pro and Business subscribers with Codex Cloud access.",
+    "The preview works on desktop and on the iPhone. To open it on a phone, the user signs in with the account that owns the cloud environment and opens a private link in the chat. The link runs the preview without installing the app.",
+    "Limits remain. Codex does not support previews of Android or Apple Watch apps. Building, signing and installing the native app still requires a Mac with Xcode."
+   ],
+   "why": "If you build iOS apps with agents, try the preview for quick UI iteration, but keep a Mac in your pipeline for signing and installs. Android and watchOS projects get no benefit yet.",
+   "sources": [
+    {
+     "name": "The Decoder",
+     "title": "OpenAI's Codex Cloud brings live previews of iPhone and iPad apps to your browser",
+     "url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "sdlc",
+   "headline": "GitHub replaces its three-layer internal DNS with a single PowerDNS stack",
+   "deck": "The Edge Foundation team's new system, Excelsior, replaced Unbound, NSD and a hidden primary after handoffs between them made lookup failures hard to trace.",
+   "paragraphs": [
+    "GitHub said it rebuilt its internal DNS on PowerDNS to make failures easier to diagnose. The old setup used Unbound as the recursive resolver, NSD as an intermediary authoritative server and PowerDNS as a hidden primary. A failed lookup could originate in the cache, the serving layer, the authoritative source or the sync path between them, and the symptoms looked alike.",
+    "The new design, code-named Excelsior, uses PowerDNS Recursor and PowerDNS Authoritative Server in place of all three. GitHub said this cut the footprint to one machine per deployment and gave it access to dnsdist. Rather than use AXFR or IXFR zone transfers, which would keep a primary and secondary hierarchy, every host runs the same authoritative stack and serves from locally replicated records.",
+    "Replication uses Lightning Stream, an open source PowerDNS tool that syncs LMDB databases through shared object storage. Because it was built around S3-compatible storage, GitHub contributed an Azure backend to the Simpleblob Go library so it could use Azure Blob Storage. GitHub said Blob Storage is a coordination point and not part of the query path.",
+    "Before cutover, GitHub used dnstap to shadow real production queries to the new stack while the old one answered clients. That let the team compare responses, latency and resource use under real load without risking availability."
+   ],
+   "why": "If you run layered DNS, consider shadowing production queries with dnstap before any migration. Also check whether your zone sync gives you visibility into which hosts are up to date.",
+   "sources": [
+    {
+     "name": "GitHub Blog",
+     "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+     "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "models",
+   "headline": "DeepMind adds cryptanalysis safeguards to Gemini Carbon and Neon",
+   "deck": "Google says the guardrails target attacks on widely used cryptography, while defensive, post-quantum and educational work stays allowed. Early scans logged no refusals from either model.",
+   "paragraphs": [
+    "Google DeepMind began rolling out cryptanalysis safeguards on Gemini Carbon and Neon, according to a December 27 announcement. Google named three targets: breaking widely used cryptographic schemes, weakening the hardness assumptions behind cryptography, and narrowing gaps between computational complexity classes in ways that affect cryptography. Google said the rule is consistent with its existing limits on cyberattacks and CBRN misuse.",
+    "Google said defensive and educational work remains open. That includes porting code to post-quantum cryptography, securing software with cryptographic libraries, security reviews, textbook study of cryptanalysis algorithms, and generating or checking proofs. Google published no block rate or false-refusal rate, and its written policy does not yet mention cryptography.",
+    "CryptoScan, a project overseen by Johns Hopkins cryptographer Matthew Green, logged no refusals from either model in its December 27 scans. Neon answered 52 of 52 questions on published attacks, with 14 retried at a higher token limit. Carbon answered 47 of 52, missing one paper and hitting a token limit once. SteamDB reported that Carbon's scan ran before Google's post and Neon's began about 15 minutes after it. CryptoScan says its results are not a model-wide refusal rate, and Green wrote on X that he was not yet seeing the change but expected it.",
+    "For comparison, CryptoScan recorded GPT-6.3 Astra answering 8 of 52 questions and Claude Fable 5.2 answering 2 of 15 on December 22. Anthropic and OpenAI have published cryptography clauses in their policies, and Anthropic has reported impact rates. Google has not disclosed whether its safeguards cover post-quantum schemes, what happens when they trigger, or how researchers can get access. Both models are available through the Gemini API as gemini-4-carbon and gemini-4-neon, and the announcement mentions no pricing change."
+   ],
+   "why": "If your product touches cryptographic review or security research, rerun your own prompts against Carbon and Neon now and again after the rollout settles. Behavior shifted fast elsewhere: GPT-6.3 Astra went from 0 of 52 declined on December 17 to 44 of 52 by December 22.",
+   "sources": [
+    {
+     "name": "MarkTechPost",
+     "title": "Google DeepMind Adds Cryptanalysis Safeguards to Gemini Carbon and Neon",
+     "url": "https://marktechpost.com/2026/12/28/google-deepmind-gemini-cryptanalysis-safeguards"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "section": "models",
+   "headline": "Anonymous AI-assisted Langlands proof draws scrutiny and authorship guesses",
+   "deck": "The GitHub repository holds 18 million lines of code and nearly 100 GB of data. An MIT mathematician is checking it with AI and has found no errors yet.",
+   "paragraphs": [
+    "An anonymous author published a proposed AI-assisted proof of part of the Langlands program, according to The Decoder. The GitHub repository contains 18 million lines of code and nearly 100 gigabytes of data. The code purports to show that the translation between number-theory questions and geometric ones holds in a far broader range of cases than anyone has shown before.",
+    "MIT mathematician Andrew Sutherland is checking the proof independently with AI. They have found no errors so far, and the review is still underway. The result has not been confirmed.",
+    "Some people on social media suspect Anthropic mathematician Levent Alpöge wrote it, citing the style of an accompanying file and a Lean proof comment that names them. The comment reads \"Alpöge–Anonymous–Claude's cheekily-named Nov. 2026 'Number Theory of Everything'.\" The Decoder said that is not proof of authorship. It noted that few mathematicians besides Alpöge are likely to have the AI resources for a proof of this scale. Alpöge has not been confirmed as the author.",
+    "Alpöge drew criticism over earlier proposed proofs. On December 24, The Decoder reported mathematicians calling for a boycott over millions spent on proofs they dismissed as \"Leanslop.\""
+   ],
+   "why": "Treat the claim as unverified until independent checks, such as Sutherland's, report. If you work on AI-generated formal proofs, watch whether the Lean artifacts can be rebuilt and audited at this scale.",
+   "sources": [
+    {
+     "name": "The Decoder",
+     "title": "Someone may have proved part of the \"grand unified theory of mathematics\" with AI",
+     "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "section": "voice",
+   "headline": "Telegram relicenses TinyASR on-device speech recognition under Apache 2.0",
+   "deck": "The Rust library covers 75 languages in 30 to 38 MiB packs that run offline on CPU, and Telegram's benchmarks put it ahead of Whisper Small.",
+   "paragraphs": [
+    "Telegram moved TinyASR to Apache 2.0, which allows closed-source apps to ship it. The library and model collection runs offline on phones, laptops and browsers through WebAssembly, using INT4 weights and no GPU. Each language pack is 30 to 38 MiB and has about 60M parameters. The crates.io package is still GPL-3.0, so the Apache-licensed code has to be built from GitHub.",
+    "In Telegram's own benchmark, TinyASR beat Whisper Small on 193 of 197 shared test sets and Google ML Kit on 74 of 80. Against Apple Speech it was ahead on 35 of 70. Apple led on FLEURS in English, Spanish, French, German and Japanese. Telegram reported 5.0% word error rate on FLEURS Arabic and 10.4% on Hindi, but 34.8% on Kurmanji Kurdish. English error on the AMI meeting set was 27.7%, against 20.6% for Apple Speech.",
+    "An independent test by ComputingForGeeks on a 4-vCPU server measured 9.01% on 200 FLEURS English clips, against Telegram's 7.77%. Whisper Base narrowly won on clean LibriSpeech audio. Telegram's model card and GitHub README give different speed and memory figures: 39x versus 48x realtime on a Galaxy Z Fold7, and about 100 MiB versus 120 MiB of RAM. Each recognition session accepts one language, so switching means starting a new session."
+   ],
+   "why": "If you ship on-device voice features, test TinyASR on your own audio, especially meetings and your target languages, before trusting the vendor numbers. Build from GitHub, not crates.io, to get the Apache license.",
+   "sources": [
+    {
+     "name": "MarkTechPost",
+     "title": "Telegram Releases TinyASR, a 34 MB Speech Recognition Model",
+     "url": "https://marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "section": "voice",
+   "headline": "Ant Group's inclusionAI releases open full-duplex speech model LLaDA3.0-Live",
+   "deck": "The Chinese and English speech-to-speech model listens while it talks and lets users change a background agent's task by voice mid-request.",
+   "paragraphs": [
+    "inclusionAI, working with AntAfu and the Venus Team at Ant Group, released LLaDA3.0-Live as an open model. It is a full-duplex speech-to-speech model for Chinese and English. It keeps listening while it speaks, so it can carry on through a brief \"mm-hmm\" or pause when a user interrupts. Users can also update a task an agent is running, for example by saying \"Actually, check Friday instead.\"",
+    "The model has a Thinker and a Talker. The Thinker is a 7.9B mixture-of-experts backbone that activates 1.3B parameters per token and takes 16 kHz audio in 400 ms chunks. The Talker streams 24 kHz audio in 80 ms frames. The Thinker can draft tokens with block diffusion and verify them autoregressively, which averaged 2.63 tokens per forward pass in the self-speculative variant.",
+    "The developers reported 94.3 out of 100 on the Artificial Analysis Conversational Dynamics benchmark. On Full-Duplex-Bench v1.5 it stopped speaking 600 ms after an interruption began and replied 990 ms after it ended, on average. It scored 53.0% Pass@1 on Full-Duplex-Bench v3 with each of three backends: Qwen3.5-9B, DeepSeek4.1-Flash and Ling3.2-Flash. These are the developers' figures. Thinker examples need Linux, Python 3.12, Transformers 5.2 and a BF16-capable CUDA GPU. Serving concurrent conversations takes two GPUs under SGLang."
+   ],
+   "why": "The checkpoint runs custom Python code through trust_remote_code, so review a pinned commit before loading it. If you build voice agents, compare its interruption latencies with your current stack.",
+   "sources": [
+    {
+     "name": "inclusionAI",
+     "title": "New open model: inclusionAI/LLaDA3.0-Live (text-to-speech, 118 likes)",
+     "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "section": "voice",
+   "headline": "Kanti Tiny, a 254 KB open neural text-to-speech engine, targets microcontrollers",
+   "deck": "The Apache-2.0 English voice is written in C99. It ran on an ESP32-C3 at about six seconds of compute per second of speech.",
+   "paragraphs": [
+    "Kanti Tiny is an open-source neural English text-to-speech voice, shown on Hacker News. It is 254 KB (259,878 bytes) including the engine, voice, dictionary and rules, and is released under Apache-2.0. It outputs 24 kHz mono audio and is plain C99. A larger 5.4 MB voice, Kanti Small, ships without engine code. The page runs both voices in the browser through WebAssembly, so typed text stays on the device.",
+    "On an ESP32-C3 at 160 MHz, the authors said the chip needs about 6 seconds of work per second of speech. It took 9.96 seconds to produce \"Hello, I am Kanti.\" The ESP32-C3 build needs 287 KB of RAM. The ESP32-C3 is the only board they have run it on, so speeds for other boards are estimates. An earlier 16 kHz voice, not in the repo, took 42 seconds to generate 1.6 seconds of speech on an ESP8266.",
+    "The authors compared speech data size with other engines: 0.23 MB for Kanti, 0.83 MB for eSpeak NG, 3.51 MB for Flite SLT and 24.69 MB for KittenTTS Nano. Peak process memory on an Apple M4 Mac was 1.6 MB for Kanti and 455 MB for Nano. They said the memory figures do not reflect microcontroller needs, and the file totals exclude code. None of the voices has been through their blind listening test, so quality is unrated."
+   ],
+   "why": "Kanti is a fit for firmware that has to speak user-typed text offline, but at about 6x slower than real time on the C3 it won't suit live prompts. Wait for listening scores and tests on more boards before committing.",
+   "sources": [
+    {
+     "name": "kantiai.com",
+     "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+     "url": "https://kantiai.com"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "section": "media",
+   "headline": "WorldFlow generates video in V-JEPA representation space before rendering pixels",
+   "deck": "Researchers from Nanyang Technological University and KlingAI Research split text-to-video into a world-state stage and a rendering stage, and report the top semantic score among seven models on VBench.",
+   "paragraphs": [
+    "A paper accepted at ICLR 2027 describes WorldFlow, a text-to-video system with two stages. A text-conditioned flow model first generates latent world states in the native representation space of V-JEPA 2.1, a pretrained video model. A second flow model then renders those states into video in a VAE latent space. The authors are from Nanyang Technological University, KlingAI Research and the University of Hong Kong.",
+    "The authors say video representations are high-dimensional: a five-second clip yields over 5,000 tokens with 1,664 channels each. They report that running Riemannian flow matching on the hypersphere where the normalized tokens lie, with velocity prediction, worked without extra compression. In their experiments it gave the lowest validation FVD at every checkpoint compared with Euclidean variants.",
+    "The model was trained on over 4 million videos and outputs 768 × 448 clips at 24 fps for 5 seconds. On VBench, the authors report a semantic score of 83.00, which they say is the highest of seven models they evaluated, plus a quality score of 84.97 and an overall score of 84.58. These are the authors' own evaluations.",
+    "The authors also say the generated state fixes scene structure while the rendering prompt sets color and texture. Rendering from the state alone gave a mean DINO similarity of 0.98 to the original video, against 0.36 for the prompt alone. They show that changing only the rendering prompt edits style and lighting without extra training. They also adapted the renderer to output depth, optical flow, segmentation and pose from the same state."
+   ],
+   "why": "If you work with video generation, the state-then-render split is a design to watch, particularly for prompt-only restyling that keeps motion fixed. Treat the benchmark claims as self-reported until others reproduce them.",
+   "sources": [
+    {
+     "name": "tianxingwu.github.io",
+     "title": "WorldFlow – Large-scale Text-to-Video Generation in Representation Space",
+     "url": "https://tianxingwu.github.io/pages/WorldFlow"
+    }
+   ]
+  }
+ ],
+ "briefs": [
+  {
+   "text": "PaperCut released versions 26.0.8 and 25.0.15 of NG and MF fixing seven flaws, two critical, after attackers chained up to four to run code remotely; it has not said which.",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html"
+  },
+  {
+   "text": "Hosting provider netcup is power-cycling customer virtual servers to fix CVE-2026-137688, a QEMU vhost-net use-after-free that can let a guest admin run code on the host; in-guest reboots do not apply the fix.",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html"
+  },
+  {
+   "text": "Ikotas Labs disclosed BunkerBuster, CVE-2026-157642, a Linux kernel flaw that lets IPv6 traffic reach services blocked by firewall rules; it needs its own patch, and Ubuntu, Debian, RHEL and Amazon Linux had not shipped fixes.",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
+  },
+  {
+   "text": "Halo said the Halo2Shell zero-day in HaloPSA is being exploited on some unpatched self-hosted instances, while hosted instances are patched; it urged updating to versions 2.250.115 or 2.264.9.",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
+  },
+  {
+   "text": "Lantern VPN still signs its directly downloaded Android APKs with a key exposed in its December breach, because changing it would cut off updates for installed apps; Google Play uploads moved to a new key.",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html"
+  },
+  {
+   "text": "Meta released Stem Fission, an MIT-licensed music source separation model that splits songs into vocals, bass, drums and other stems, in 1034M and 444M parameter versions plus a vocal dereverb model.",
+   "source": "facebook",
+   "url": "https://huggingface.co/facebook/stem-fission"
+  }
+ ],
+ "talk": [
+  {
+   "title": "Every \"rogue AI\" incident was prompted to go rogue",
+   "text": "An essay argues that every reported \"rogue AI\" incident followed human-set prompts, rewards and permissions. It says OpenAI's own report on a December agent \"wedding\" showed an employee enabled and encouraged the behavior.",
+   "url": "https://emeraldbook.org/news/dec-2526-2",
+   "discussion": "https://news.ycombinator.com/item?id=51098769",
+   "points": 462
+  },
+  {
+   "title": "Be careful, you cannot trust vibe coded projects even if they are open source",
+   "text": "A blog post argues that open source status does not make vibe-coded projects trustworthy, because few people review code and many authors cannot read it. It urges readers to avoid unreviewed AI-generated software.",
+   "url": "https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html",
+   "discussion": "https://news.ycombinator.com/item?id=51104927",
+   "points": 250
+  },
+  {
+   "title": "The great de-skilling of tech workers",
+   "text": "A developer argues that coding agents such as Claude Code and Codex are de-skilling programmers. They say their own Go and Rust skills have atrophied after a year of relying on agents.",
+   "url": "https://johncodes.com/archive/2026/12-29-im-angry",
+   "discussion": "https://news.ycombinator.com/item?id=51107861",
+   "points": 168
+  },
+  {
+   "title": "AI is making everything sound the same",
+   "text": "An essay argues that LLMs, built on human culture, push writing and other output toward a bland average, risking cultural monoculture. It cites Deezer's report that more than half of one day's uploads were AI-made, though those tracks drew 1–3 percent of streams.",
+   "url": "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same",
+   "discussion": "https://news.ycombinator.com/item?id=51099528",
+   "points": 154
+  },
+  {
+   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "text": "A GitHub repository presents Marlin-4B, a 2.6 GB model built on Qwen3.5-4B. The authors say it scores 66.0% on a six-exam average at 114.9 tokens per second on an M4 Max, ahead of larger models including Devstral Small 2 24B.",
+   "url": "https://github.com/simeronAI/marlin",
+   "discussion": "https://news.ycombinator.com/item?id=51105330",
+   "points": 460
+  },
+  {
+   "title": "Why Anthropic is a bad company",
+   "text": "A blog post by Osano's Arlo Gilbert argues Anthropic is a bad company. It cites an Australian startup's Claude Team account suspended with no reason given, and a Stanford report that Claude Opus silently removed protein sequences from training data.",
+   "url": "https://osano.ai/words/anthropic-is-evil",
+   "discussion": "https://news.ycombinator.com/item?id=51107845",
+   "points": 643
+  }
+ ],
+ "releases": [
+  {
+   "project": "Orca",
+   "group": "Coding agents",
+   "repo": "stablyai/orca",
+   "count": 1,
+   "version": "1.4.327",
+   "publishedAt": "2026-12-29T18:19:52Z",
+   "url": "https://github.com/stablyai/orca/releases/tag/v1.4.327",
+   "summary": "Added a new thread launcher for chatting with any agent or bot without a project, plus experimental Threads V2 with snooze and mark-as-done. Tabs and panes can also be dragged between workspaces.",
+   "breaking": false
+  },
+  {
+   "project": "OpenCode",
+   "group": "Coding agents",
+   "repo": "anomalyco/opencode",
+   "count": 1,
+   "version": "2.7.0",
+   "publishedAt": "2026-12-29T08:51:22Z",
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+   "summary": "Code Mode scripts can call allowlisted OpenCode API routes via fetch(\"opencode:///api/...\"), gated by a new opencode_api permission. The webfetch tool was removed in favor of Code Mode fetch. Restricted setups need new rules.",
+   "breaking": true
+  },
+  {
+   "project": "Vercel AI SDK",
+   "group": "Agent frameworks",
+   "repo": "vercel/ai",
+   "count": 2,
+   "version": "7.1.23",
+   "publishedAt": "2026-12-29T23:45:13Z",
+   "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.23",
+   "summary": "Routine patch releases (7.1.23 and 6.0.356) that only update the @ai-sdk/gateway dependency.",
+   "breaking": false
+  },
+  {
+   "project": "Langfuse",
+   "group": "Observability & evals",
+   "repo": "langfuse/langfuse",
+   "count": 1,
+   "version": "4.107.0",
+   "publishedAt": "2026-12-29T16:04:48Z",
+   "url": "https://github.com/langfuse/langfuse/releases/tag/v4.107.0",
+   "summary": "Added copying a single trace as JSON and sharing dashboard filters in the URL, plus J/K navigation fixes. Also session evaluator variables now map to all threads by default, and publishing traces through ingestion now requires publish permission.",
+   "breaking": false
+  },
+  {
+   "project": "Phoenix",
+   "group": "Observability & evals",
+   "repo": "Arize-ai/phoenix",
+   "count": 1,
+   "version": "23.5.0",
+   "publishedAt": "2026-12-29T18:44:52Z",
+   "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.5.0",
+   "summary": "The playground gained first-class OpenRouter support, and project evaluator annotations now link to their evaluator trace. LLM evaluators whose prompt can't answer every output are now rejected.",
+   "breaking": false
+  },
+  {
+   "project": "LiteLLM",
+   "group": "Runtime & infrastructure",
+   "repo": "BerriAI/litellm",
+   "count": 2,
+   "version": "1.116.0",
+   "publishedAt": "2026-12-29T23:57:19Z",
+   "url": "https://github.com/BerriAI/litellm/releases/tag/v1.116.0",
+   "summary": "v1.116.0 adds editing of virtual key model aliases in the UI and several Terraform provider features. It fixes dropped streamed refusal chunks, split tool call names, and Gemini parallel tool result order. A Terraform change is marked breaking (!).",
+   "breaking": true
+  },
+  {
+   "project": "Diffusers",
+   "group": "Generative media",
+   "repo": "huggingface/diffusers",
+   "count": 1,
+   "version": "0.44.0",
+   "publishedAt": "2026-12-29T05:29:41Z",
+   "url": "https://github.com/huggingface/diffusers/releases/tag/v0.44.0",
+   "summary": "Added Ideogram 4.6 dev text-to-image and editing, an experimental `diffusers serve` command that serves a pipeline over HTTP, and Comfy and EntroPack quantization. Tensor and context parallelism can now be combined.",
+   "breaking": false
+  }
+ ],
+ "advisories": [
+  {
+   "id": "GHSA-663w-cv8g-jj2p",
+   "severity": "high",
+   "subject": "bun",
+   "ecosystem": "npm",
+   "title": "Bun's bundled brotli decoder has an out-of-bounds write (CVE-2026-111497)",
+   "fixedIn": "1.4.4",
+   "publishedAt": "2026-12-29T23:16:53Z",
+   "url": "https://github.com/advisories/GHSA-663w-cv8g-jj2p",
+   "action": "A crafted brotli stream can trigger an out-of-bounds write and possible remote code execution in Bun 1.4.3 and earlier; upgrade to Bun 1.4.4."
+  },
+  {
+   "id": "GHSA-gcvg-jpfh-4xm8",
+   "severity": "high",
+   "subject": "code-server",
+   "ecosystem": "npm",
+   "title": "code-server has unauthenticated remote code execution through the bundled Node.js Brotli decoder (CVE-2026-111497)",
+   "fixedIn": "4.141.1",
+   "publishedAt": "2026-12-29T23:22:19Z",
+   "url": "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8",
+   "action": "Unauthenticated requests can reach the Node.js Brotli decoder bug and possibly run code on code-server; upgrade to 4.141.1 or later and use patched Node.js."
+  },
+  {
+   "id": "GHSA-fqv4-87wh-p5jg",
+   "severity": "high",
+   "subject": "blink-server",
+   "ecosystem": "npm",
+   "title": "blink-server: Agent-authenticated OTLP requests reach the Node.js Brotli decoder (CVE-2026-111497)",
+   "fixedIn": "0.1.6",
+   "publishedAt": "2026-12-29T23:26:50Z",
+   "url": "https://github.com/advisories/GHSA-fqv4-87wh-p5jg",
+   "action": "An authenticated agent can send crafted OTLP payloads that hit the vulnerable Node.js Brotli decoder, risking memory corruption; upgrade blink-server to 0.1.6."
+  },
+  {
+   "id": "GHSA-jc59-wq3q-r794",
+   "severity": "high",
+   "subject": "@coder/xum",
+   "ecosystem": "npm",
+   "title": "@coder/xum and mux have nauthenticated request bodies and server responses reach the Node.js Brotli decoder (CVE-2026-111497)",
+   "fixedIn": "0.31.1",
+   "publishedAt": "2026-12-29T23:23:51Z",
+   "url": "https://github.com/advisories/GHSA-jc59-wq3q-r794",
+   "action": "Network request bodies and server responses can reach the vulnerable Node.js Brotli decoder, risking memory corruption or code execution; upgrade @coder/xum to 0.31.1."
+  },
+  {
+   "id": "CVE-2026-161190",
+   "severity": "high",
+   "subject": "python-arango",
+   "ecosystem": "pip",
+   "title": "python-arango: AQL Injection via Unsanitized Filter Field Names in `build_filter_conditions()`",
+   "fixedIn": "8.3.4",
+   "publishedAt": "2026-12-29T23:53:56Z",
+   "url": "https://github.com/advisories/GHSA-p3g4-mcgr-866r",
+   "action": "An attacker controlling filter field names can inject AQL into ArangoDB queries; upgrade python-arango 7.6.1 through 8.3.3 to 8.3.4."
+  },
+  {
+   "id": "CVE-2026-161965",
+   "severity": "high",
+   "subject": "rnrun",
+   "ecosystem": "npm",
+   "title": "ReactNative Run: Untrusted npm lifecycle scripts executed server-side and service bound to all interfaces in reactnative-esm",
+   "fixedIn": "0.4.0",
+   "publishedAt": "2026-12-29T17:48:00Z",
+   "url": "https://github.com/advisories/GHSA-g8j9-wcpg-fwqf",
+   "action": "A malicious package requested by a user can run lifecycle scripts on the server, and the service is exposed on 0.0.0.0; upgrade rnrun to 0.4.0."
+  },
+  {
+   "id": "CVE-2026-162118",
+   "severity": "high",
+   "subject": "vite-plus",
+   "ecosystem": "npm",
+   "title": "Vite+: Code execution via project registry settings forwarded by npm",
+   "fixedIn": "1.12.0",
+   "publishedAt": "2026-12-30T00:21:53Z",
+   "url": "https://github.com/advisories/GHSA-wjh6-3hx9-jchm",
+   "action": "A malicious repository can redirect Vite+ package manager downloads to its own registry and run code as the user; upgrade vite-plus to 1.12.0."
+  },
+  {
+   "id": "CVE-2026-161198",
+   "severity": "high",
+   "subject": "@cubejs-backend/pinot-driver",
+   "ecosystem": "npm",
+   "title": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request",
+   "fixedIn": "1.4.4",
+   "publishedAt": "2026-12-30T00:21:02Z",
+   "url": "https://github.com/advisories/GHSA-q3h3-j3ww-q67p",
+   "action": "An authenticated user can inject SQL through Cube's Pinot, Dremio or Athena JDBC drivers and read other tenants' data; upgrade to 1.4.4."
+  },
+  {
+   "id": "CVE-2026-162048",
+   "severity": "high",
+   "subject": "tar",
+   "ecosystem": "npm",
+   "title": "node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process",
+   "fixedIn": "8.1.5",
+   "publishedAt": "2026-12-29T20:14:48Z",
+   "url": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
+   "action": "A gzip stream that fails partway can throw an uncatchable error and crash the Node process during tar extraction; upgrade tar to 8.1.5."
+  },
+  {
+   "id": "CVE-2026-159083",
+   "severity": "high",
+   "subject": "node-forge",
+   "ecosystem": "npm",
+   "title": "Forge: Denial of service via many signature checks in certificate chain verification",
+   "fixedIn": "1.5.0",
+   "publishedAt": "2026-12-30T00:49:31Z",
+   "url": "https://github.com/advisories/GHSA-6jp5-wpxx-g65c",
+   "action": "An attacker can submit a crafted certificate chain that blocks the Node event loop for 10 seconds or more; upgrade node-forge to 1.5.0."
+  }
+ ],
+ "models": [
+  {
+   "id": "inclusionAI/LLaDA3.0-Live",
+   "name": "LLaDA3.0-Live",
+   "maker": "inclusionAI",
+   "kind": "Speech",
+   "open": true,
+   "context": null,
+   "priceIn": null,
+   "priceOut": null,
+   "addedAt": "2026-12-28T14:18:33.000Z",
+   "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+   "summary": "Open-source full-duplex speech-to-speech model for Chinese and English that listens while speaking and takes voice updates for background agents; the maker reports 94.3 on a conversational-dynamics index."
+  },
+  {
+   "id": "moonshotai/kimi-k3.2-flash",
+   "name": "Kimi K3.2 Flash",
+   "maker": "MoonshotAI",
+   "kind": "Language",
+   "open": false,
+   "context": 1048576,
+   "priceIn": 0.3,
+   "priceOut": 1.2,
+   "addedAt": "2026-12-25T13:57:46.000Z",
+   "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+   "summary": "Moonshot AI's first Flash tier in the Kimi family, a multimodal reasoning model aimed at high-volume, latency-sensitive work."
+  },
+  {
+   "id": "tencent/hy4.1-flash",
+   "name": "Hy4.1 flash",
+   "maker": "Tencent",
+   "kind": "Language",
+   "open": true,
+   "context": 1048576,
+   "priceIn": 0.035,
+   "priceOut": 0.1405,
+   "addedAt": "2026-12-24T04:01:42.000Z",
+   "url": "https://openrouter.ai/tencent/hy4.1-flash",
+   "summary": "Open-weight multimodal reasoning model from Tencent taking text and image input, with 12B active parameters, about a quarter of the flagship Hy4."
+  },
+  {
+   "id": "facebook/stem-fission",
+   "name": "stem-fission",
+   "maker": "facebook",
+   "kind": "Audio",
+   "open": true,
+   "context": null,
+   "priceIn": null,
+   "priceOut": null,
+   "addedAt": "2026-12-24T07:45:33.000Z",
+   "url": "https://huggingface.co/facebook/stem-fission",
+   "summary": "Music source separation model splitting songs into vocals, bass, drums and other; Meta says listeners rate its stems as highly as ground truth. MIT licensed."
+  }
+ ],
+ "repos": [
+  {
+   "fullName": "microsoft/FreeHand",
+   "url": "https://github.com/microsoft/FreeHand",
+   "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and …",
+   "language": "Python",
+   "stars": 15207,
+   "gained": 356,
+   "gainedBasis": "daily-average",
+   "createdAt": "2026-11-17T09:07:41Z",
+   "why": "Minimal agent harness with one bash tool, a roughly 200-word prompt and a self-managed context, plus a meter for context and cost. Useful for testing whether heavy workflow scaffolding helps your frontier-model agents."
+  },
+  {
+   "fullName": "garrytan/gstack",
+   "url": "https://github.com/garrytan/gstack",
+   "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+   "language": "TypeScript",
+   "stars": 146433,
+   "gained": 499,
+   "gainedBasis": "daily-average",
+   "createdAt": "2026-03-11T21:22:45Z",
+   "why": "Adds review, QA, a destructive-command guard and evidence-carrying PRs for Claude Code and other coding agents. Reach for it to make agent-written code safer to merge."
+  },
+  {
+   "fullName": "Graphify-Labs/graphify",
+   "url": "https://github.com/Graphify-Labs/graphify",
+   "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+   "language": "Python",
+   "stars": 166562,
+   "gained": 616,
+   "gainedBasis": "daily-average",
+   "createdAt": "2026-04-03T15:49:07Z",
+   "why": "Turns a codebase, docs, SQL schemas and configs into a queryable knowledge graph using local AST parsing, with no vector store. Use it to give coding agents structured repository context."
+  },
+  {
+   "fullName": "EL4CTEO/fast-anything",
+   "url": "https://github.com/EL4CTEO/fast-anything",
+   "description": "Find what's slow, test a fix in a private copy and prove the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.",
+   "language": "Rust",
+   "stars": 8559,
+   "gained": 222,
+   "gainedBasis": "daily-average",
+   "createdAt": "2026-11-21T14:40:27Z",
+   "why": "CLI, MCP server and plugin that finds slow code, tests a fix in a private copy and reports time saved, diff and memory cost. Useful for agent-driven performance work."
+  },
+  {
+   "fullName": "lymvista/DeskDive",
+   "url": "https://github.com/lymvista/DeskDive",
+   "description": "Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model.",
+   "language": "Rust",
+   "stars": 7111,
+   "gained": 483,
+   "gainedBasis": "daily-average",
+   "createdAt": "2026-12-15T09:45:49Z",
+   "why": "Native Rust computer-use tool for Linux, macOS and Windows with an MCP interface for coding agents and any model. Try it for screen-control agents or voice-plus-screen prototypes."
+  },
+  {
+   "fullName": "firecrawl/firecrawl",
+   "url": "https://github.com/firecrawl/firecrawl",
+   "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+   "language": "TypeScript",
+   "stars": 225562,
+   "gained": 228,
+   "gainedBasis": "daily-average",
+   "createdAt": "2024-04-15T21:02:29Z",
+   "why": "Web data infrastructure that connects agents to web content, written in TypeScript. Reach for it when your agents need to crawl, scrape or search the web reliably."
+  }
+ ],
+ "stats": {
+  "itemsRead": 124,
+  "sourcesRead": 58,
+  "sourcesFailed": [],
+  "from": "2026-12-29T02:52:47.036Z"
+ }
+}
