@@ -6,7 +6,7 @@ import type { Advisory, Item, NewModel, Release, Repo } from "./types.ts";
 
 const UA = "Mozilla/5.0 (compatible; the-news-reader/1.0)";
 
-async function get(url: string, init: RequestInit = {}): Promise<Response> {
+export async function get(url: string, init: RequestInit = {}): Promise<Response> {
   for (let attempt = 0; ; attempt++) {
     try {
       const r = await fetch(url, { ...init, signal: AbortSignal.timeout(20_000), headers: { "user-agent": UA, ...init.headers } });

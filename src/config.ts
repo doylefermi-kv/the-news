@@ -158,3 +158,49 @@ export const PROJECTS: Project[] = [
   { name: "Diffusers", repo: "huggingface/diffusers", group: "Generative media", tag: /^v\d/ },
   { name: "Remotion", repo: "remotion-dev/remotion", group: "Generative media", tag: /^v\d/ },
 ];
+
+/** General news, on the web and in the EPUB but not in the PDF, which goes to a work channel. Two places share a page. */
+export const PLACE_PAGES = [
+  { slug: "kerala", title: "Kochi and Kerala", tab: "Kerala", places: ["Kochi", "Kerala"] },
+  { slug: "world", title: "India and World", tab: "World", places: ["India", "World"] },
+];
+export const PLACE_READER = "An engineer living in Kakkanad, Kochi, Kerala, India, who wants to know what is going on without spending long on it.";
+/** Nearest first: a story that two places want goes to the nearer one. */
+export const PLACES: { name: string; near?: RegExp; want: string; feeds: { name: string; url: string }[] }[] = [
+  {
+    name: "Kochi",
+    near: /kakkanad|infopark|thrikkakara|smart ?city|edappally|palarivattom|vyttila|seaport.airport|kizhakkambalam/i,
+    want: "Kochi and Ernakulam district only. Anything marked NEAR HOME goes first if it matters. Then what changes daily life in the city: transport, roads, water, power, waste, health, weather, civic decisions, jobs, new places, events worth going to. Leave out statewide stories and other districts.",
+    feeds: [
+      { name: "The Hindu", url: "https://www.thehindu.com/news/cities/Kochi/feeder/default.rss" },
+      { name: "The New Indian Express", url: "https://www.newindianexpress.com/cities/kochi/rssfeed" },
+    ],
+  },
+  {
+    name: "Kerala",
+    want: "What matters across Kerala: government decisions, economy and jobs, health, weather, education, infrastructure, environment. Not stories that only concern Kochi.",
+    feeds: [
+      { name: "The Hindu", url: "https://www.thehindu.com/news/national/kerala/feeder/default.rss" },
+      { name: "Onmanorama", url: "https://www.onmanorama.com/news/kerala.feeds.onmrss.xml" },
+      { name: "Mathrubhumi", url: "https://english.mathrubhumi.com/rss" },
+    ],
+  },
+  {
+    name: "India",
+    want: "What matters across India: policy, courts, economy, science, security, foreign affairs. Not incidents in a single city, and not stories only about Kerala.",
+    feeds: [
+      { name: "The Hindu", url: "https://www.thehindu.com/news/national/feeder/default.rss" },
+      { name: "Hindustan Times", url: "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml" },
+      { name: "BBC", url: "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml" },
+    ],
+  },
+  {
+    name: "World",
+    want: "The events an informed person anywhere should know about today, from different regions. Not stories mainly about India.",
+    feeds: [
+      { name: "BBC", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
+      { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
+      { name: "The Hindu", url: "https://www.thehindu.com/news/international/feeder/default.rss" },
+    ],
+  },
+];

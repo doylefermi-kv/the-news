@@ -1,6 +1,6 @@
 import { crc32, deflateRawSync } from "node:zlib";
 import { SECTIONS, SITE_URL } from "./config.ts";
-import { ECO, at, colophonText, esc, host, href, long, nf, note, pagesOf, prose, short, terms, type Page } from "./render.ts";
+import { ECO, at, colophonText, esc, host, href, long, nf, note, pagesOf, placesOn, prose, short, terms, type Page } from "./render.ts";
 import type { Edition, Story } from "./types.ts";
 
 // The edition for e-readers: one column, no colour, no fonts of its own, so the reader's settings win.
@@ -41,6 +41,9 @@ const storiesOn = (e: Edition, p: Page) => (p.slug ? e.stories.slice(1).filter((
 function chapter(e: Edition, p: Page, pages: Page[]): string {
   const stories = storiesOn(e, p).map((s, i) => story(s, i === 0)).join("\n");
   if (p.slug === "releases") return `<h1>${esc(p.title)}</h1>\n${releases(e)}`;
+  const places = placesOn(e, p.slug);
+  if (places.length) return `<h1>${esc(p.title)}</h1>\n${places.map((x) => list(esc(x.name), x.items.map((i) =>
+    `<div class="item"><h3>${prose(i.headline)}</h3><p>${prose(i.text)} ${link(i.url, esc(i.source))}</p></div>`))).join("\n")}`;
   if (p.slug === "back") return `<h1>${esc(p.title)}</h1>\n${back(e)}`;
   if (p.slug) return `<h1>${esc(p.title)}</h1>\n${stories}\n${p.slug === "security" ? advisories(e) : p.slug === "models" ? models(e) : ""}`;
   return `<p class="name">The News</p><p class="date">${long.format(at(e.date))}${e.kind === "weekend" ? ". Weekend edition" : ""}</p>

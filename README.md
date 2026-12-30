@@ -1,6 +1,6 @@
 # The News
 
-A daily newspaper about building with AI: agent engineering, AI SDLC, security, models, voice and generative media. Collected, written, printed and published by one GitHub Actions workflow.
+A daily newspaper about building with AI: agent engineering, AI SDLC, security, models, voice and generative media, with two pages of general news from Kochi, Kerala, India and the world. Collected, written, printed and published by one GitHub Actions workflow.
 
 **https://doylefermi-kv.github.io/the-news/**
 
@@ -10,10 +10,11 @@ Monday to Friday is a daily edition. Saturday looks back on the week. There is n
 
 1. **Collect** (`src/collect.ts`): RSS feeds, Hacker News, GitHub releases, GitHub advisories, CISA's exploited list, OpenRouter and Hugging Face for new models, and GitHub search, from where the last edition stopped. A source that fails is skipped and named in the footer.
 2. **Edit** (`src/edit.ts`): the model plans the paper from headlines, then each desk writes from the full article text. The model only refers to items by id, so it cannot invent a link. Any number that is not in the source goes back for correction, then gets cut.
+   General news (`src/places.ts`) is picked and written separately. It is on the site and in the EPUB, but not in the PDF, which goes to Slack. If its sources fail, the paper goes out without it.
 3. **Print** (`src/render.ts`, `src/pdf.ts`, `src/epub.ts`): static HTML pages, an A4 PDF and an EPUB for e-readers.
 4. **Publish** (`.github/workflows/paper.yml`): commits the edition to `editions/` and deploys to GitHub Pages. If anything fails, yesterday's paper stays up.
 
-To change what the paper covers, edit `src/config.ts`: feeds, tracked projects, sections and the reader description.
+To change what the paper covers, edit `src/config.ts`: feeds, tracked projects, sections, places and the reader description.
 
 ## Setup
 

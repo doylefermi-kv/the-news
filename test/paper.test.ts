@@ -68,6 +68,7 @@ test("scraped markup cannot reach the page", () => {
     schema: 1, date: "2026-01-01", kind: "daily", generatedAt: "2026-01-01T00:00:00Z", summary: x, stories: [story("s1"), story("s2")],
     briefs: [{ text: x, source: x, url: "https://a.com" }], releases: [], advisories: [], models: [{ id: x, name: x, maker: x, kind: x, open: true, context: 1, priceIn: 1, priceOut: 1, addedAt: "2026-01-01", url: "javascript:alert(1)", summary: x }], repos: [],
     talk: [{ title: x, text: x, url: "https://a.com", discussion: "https://b.com", points: 1 }],
+    places: [{ name: "Kochi", items: [{ headline: x, text: x, source: x, url: "javascript:alert(1)" }] }],
     stats: { itemsRead: 1, sourcesRead: 1, sourcesFailed: [x], from: "" },
   };
   const html = [...pagesOf(e).map((p) => renderPage(e, p, { root: "../", number: 1, hasPdf: false })), renderPrint(e, 1), ...epubFiles(e).map((f) => f[1]), renderOpds([e])].join("");
@@ -117,4 +118,17 @@ test("the e-reader catalog is newest first, with one EPUB per edition", () => {
   assert.equal(XMLValidator.validate(xml), true);
   const links = [...xml.matchAll(/the-news-(\S+?)\.epub/g)].map((m) => m[1]);
   assert.deepEqual(links, days.slice(-14).reverse().map((d) => d.date));
+});
+
+test("general news is on the site and in the EPUB, but never in the PDF", () => {
+  const item = { headline: "Metro runs late", text: "Trains ran late.", source: "The Hindu", url: "https://a.com" };
+  const e: Edition = { ...loadEditions()[0]!, places: ["Kochi", "Kerala", "India", "World"].map((name) => ({ name, items: [item] })) };
+  const pages = pagesOf(e);
+  for (const slug of ["kerala", "world"]) {
+    assert.ok(renderPage(e, pages.find((p) => p.slug === slug)!, { root: "../", number: 1, hasPdf: false }).includes(item.headline));
+    const chapter = new Map(epubFiles(e)).get(`OEBPS/${slug}.xhtml`)!;
+    assert.ok(chapter.includes(item.headline));
+    assert.equal(XMLValidator.validate(chapter), true);
+  }
+  assert.ok(!renderPrint(e, 1).includes(item.headline));
 });

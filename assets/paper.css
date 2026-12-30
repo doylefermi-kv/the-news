@@ -42,6 +42,7 @@ span.step { color: var(--rule); }
 .calendar > a { display: block; padding: 14px 0 12px; margin-bottom: -8px; }
 .pages { display: flex; flex: 1; min-width: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
 .pages a { display: block; padding: 15px 10px 13px; white-space: nowrap; text-decoration: none; color: var(--soft); border-bottom: 3px solid transparent; }
+@media (min-width: 1121px) { .pages a { padding-inline: 8px; } }
 .pages a:hover { color: var(--ink); }
 .pages a[aria-current] { color: var(--ink); font-weight: 650; border-color: var(--ink); }
 .pages span { font-variant-numeric: tabular-nums; }
@@ -135,6 +136,13 @@ code { font: .86em/1 ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: a
 .turn a { padding: 14px 0; font: 600 25px/1.1 var(--head); text-decoration: none; } .turn a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .turn a:last-child { text-align: right; } .turn small { display: block; font: 400 13.5px/1.5 var(--sans); color: var(--soft); }
 .colophon { margin-top: 18px; font: 400 13.5px/1.5 var(--sans); color: var(--soft); } .colophon p { max-width: 90ch; }
+
+.places { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--gap) * 2); }
+.places article { padding: 12px 0 14px; border-bottom: 1px solid var(--rule); } .places article:last-child { border: 0; }
+.places h3 { font-size: 22px; line-height: 1.12; } .places .label + article h3 { font-size: 31px; } .places p { margin-top: 5px; }
+.elsewhere { margin-top: 26px; } .elsewhere div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 var(--gap); } .elsewhere a { display: block; padding: 8px 0; text-decoration: none; }
+@media (max-width: 1000px) { .elsewhere div { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) { .places, .elsewhere div { grid-template-columns: 1fr; } .places section + section { margin-top: 26px; } }
 
 @media (max-width: 1120px) {
   .front { grid-template-columns: minmax(0, 1fr) 250px; grid-template-areas: "lead side" "briefs briefs"; }

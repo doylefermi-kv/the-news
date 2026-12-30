@@ -28,6 +28,7 @@ export interface Story {
   id: string; section: StorySection; headline: string; deck: string; paragraphs: string[];
   why: string; sources: Source[];
 }
+export interface Place { name: string; items: { headline: string; text: string; source: string; url: string }[] }
 export interface Edition {
   schema: 1; date: string; kind: "daily" | "weekend"; generatedAt: string;
   summary: string;
@@ -38,5 +39,6 @@ export interface Edition {
   models: (Omit<NewModel, "detail"> & { summary: string })[];
   repos: (Repo & { why: string })[];
   talk: { title: string; text: string; url: string; discussion: string; points: number }[];
+  places?: Place[]; // general news; editions before 31 December 2026 have none
   stats: { itemsRead: number; sourcesRead: number; sourcesFailed: string[]; from: string };
 }

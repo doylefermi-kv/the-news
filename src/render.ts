@@ -1,4 +1,4 @@
-import { SECTIONS, SITE_URL, type StorySection } from "./config.ts";
+import { PLACE_PAGES, SECTIONS, SITE_URL, type StorySection } from "./config.ts";
 import type { Edition, Story } from "./types.ts";
 
 const ESC: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -17,6 +17,8 @@ export const nf = new Intl.NumberFormat("en-GB");
 
 export interface Page { slug: string; title: string; tab: string; n: number }
 
+export const placesOn = (e: Edition, slug: string) => (e.places ?? []).filter((p) => PLACE_PAGES.find((x) => x.slug === slug)?.places.includes(p.name));
+
 /** Only pages that have something on them, numbered in reading order. */
 export function pagesOf(e: Edition): Page[] {
   // The lead runs in full on the front page, so it doesn't count towards its own section.
@@ -27,6 +29,7 @@ export function pagesOf(e: Edition): Page[] {
     desk("agents"), desk("sdlc"),
     ["releases", "Releases", "Releases", e.releases.length > 0],
     desk("security", e.advisories.length), desk("models", e.models.length), desk("voice"), desk("media"),
+    ...PLACE_PAGES.map((p): [string, string, string, boolean] => [p.slug, p.title, p.tab, placesOn(e, p.slug).length > 0]),
     ["back", "Back Page", "Back", e.repos.length + e.talk.length > 0],
   ];
   return all.filter((p) => p[3]).map(([slug, title, tab], i) => ({ slug, title, tab, n: i + 1 }));
@@ -88,6 +91,16 @@ ${e.talk.map((t) => `<article class="talk"><h3><a href="${href(t.url)}">${prose(
 <p class="meta">${esc(host(t.url))}. <a href="${href(t.discussion)}">${nf.format(t.points)} points on Hacker News</a></p></article>`).join("\n")}</section>` : ""}
 </div>`;
 
+const placePage = (e: Edition, slug: string) => `<div class="places">${placesOn(e, slug).map((p) => `<section><h2 class="label">${esc(p.name)}</h2>
+${p.items.map((i) => `<article><h3>${prose(i.headline)}</h3><p>${prose(i.text)} <a href="${href(i.url)}">${esc(i.source)}</a></p></article>`).join("\n")}</section>`).join("\n")}</div>`;
+
+/** One headline from each place, at the foot of the front page. */
+const elsewhere = (e: Edition, pages: Page[], root: string) => {
+  const heads = PLACE_PAGES.flatMap((x) => placesOn(e, x.slug).map((p) => ({ p, page: pages.find((y) => y.slug === x.slug)! })));
+  return heads.length ? `<section class="elsewhere"><h2 class="label">Home and world</h2><div>${heads.map(({ p, page }) =>
+    `<p><a href="${root}${pathOf(e, page)}"><b>${esc(p.name)}.</b> ${prose(p.items[0]!.headline)}</a></p>`).join("")}</div></section>` : "";
+};
+
 const teaser = (s: Story, link: string, page: number) => `<article class="teaser"><h2><a href="${link}">${prose(s.headline)}</a></h2>
 <p>${prose(s.deck || s.paragraphs[0]!)}</p><p class="jump"><a href="${link}" tabindex="-1" aria-hidden="true">Page ${page}</a></p></article>`;
 
@@ -111,7 +124,8 @@ function front(e: Edition, pages: Page[], root: string, weekend: boolean) {
 <div class="side">${picks.map(t).join("\n")}</div>
 <div class="rail">${briefs(e)}${versions}</div>
 </div>
-${others.length ? `<div class="below">${others.map(t).join("\n")}</div>` : ""}`;
+${others.length ? `<div class="below">${others.map(t).join("\n")}</div>` : ""}
+${elsewhere(e, pages, root)}`;
 }
 
 /** Rows of three or two, never a lone story beside a hole: 4 is 2+2, 5 is 3+2, 7 is 3+2+2. */
@@ -139,6 +153,7 @@ function content(e: Edition, p: Page, pages: Page[], root: string) {
     case "": return front(e, pages, root, e.kind === "weekend");
     case "releases": return `<p class="intro">Stable releases since the last edition, from ${e.releases.length} of the projects we follow. Version links go to the full notes.</p>${releaseTable(e)}`;
     case "back": return backPage(e);
+    case "kerala": case "world": return placePage(e, p.slug);
     default: return sectionPage(e, p.slug);
   }
 }
@@ -201,7 +216,7 @@ ${colophon(e)}
 </body></html>`;
 }
 
-/** The whole edition as one document, for the PDF. */
+/** The edition as one document, for the PDF. Leaves out general news, because the PDF goes to a work channel. */
 export function renderPrint(e: Edition, number: number): string {
   const pages = pagesOf(e);
   const [lead, ...rest] = e.stories as [Story, ...Story[]];
@@ -214,7 +229,7 @@ export function renderPrint(e: Edition, number: number): string {
 ${full(lead, "lead", 1)}
 <section class="inside"><h2 class="label">Inside</h2><ul>${inside}</ul></section>
 <div class="page-two">${briefs(e)}</div>
-${pages.slice(1).map((p) => {
+${pages.slice(1).filter((p) => !PLACE_PAGES.some((x) => x.slug === p.slug)).map((p) => {
     const body = p.slug === "releases" ? releaseTable(e) : p.slug === "back" ? backPage(e)
       : `<div class="columns">${e.stories.filter((s) => s.section === p.slug && s !== lead).map((s) => full(s)).join("\n")}</div>${tables(e, p.slug)}`;
     return `<section class="sheet"><h2 class="sheet-title">${esc(p.title)}</h2>${body}</section>`;
