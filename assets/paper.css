@@ -45,7 +45,7 @@ span.step { color: var(--rule); }
 .pages a:hover { color: var(--ink); }
 .pages a[aria-current] { color: var(--ink); font-weight: 650; border-color: var(--ink); }
 .pages span { font-variant-numeric: tabular-nums; }
-.pdf { flex: none; padding: 13px 0; font-weight: 650; }
+.get { flex: none; display: flex; gap: 4px; margin-right: -10px; font-weight: 650; } .get a { padding: 15px 10px 13px; }
 
 /* Nameplates */
 .masthead { text-align: center; padding-top: 22px; }

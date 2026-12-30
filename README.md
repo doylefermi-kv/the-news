@@ -10,7 +10,7 @@ Monday to Friday is a daily edition. Saturday looks back on the week. There is n
 
 1. **Collect** (`src/collect.ts`): RSS feeds, Hacker News, GitHub releases, GitHub advisories, CISA's exploited list, OpenRouter and Hugging Face for new models, and GitHub search, from where the last edition stopped. A source that fails is skipped and named in the footer.
 2. **Edit** (`src/edit.ts`): the model plans the paper from headlines, then each desk writes from the full article text. The model only refers to items by id, so it cannot invent a link. Any number that is not in the source goes back for correction, then gets cut.
-3. **Print** (`src/render.ts`, `src/pdf.ts`): static HTML pages and an A4 PDF.
+3. **Print** (`src/render.ts`, `src/pdf.ts`, `src/epub.ts`): static HTML pages, an A4 PDF and an EPUB for e-readers.
 4. **Publish** (`.github/workflows/paper.yml`): commits the edition to `editions/` and deploys to GitHub Pages. If anything fails, yesterday's paper stays up.
 
 To change what the paper covers, edit `src/config.ts`: feeds, tracked projects, sections and the reader description.
@@ -24,6 +24,14 @@ To change what the paper covers, edit `src/config.ts`: feeds, tracked projects, 
 ### Slack (optional)
 
 Each new edition's PDF can be posted to a channel by `.github/workflows/slack.yml`. Create a Slack app with the `files:write` bot scope, install it, invite it to the channel, then add the secret `SLACK_BOT_TOKEN` and the variable `SLACK_CHANNEL_ID`. Run the Slack workflow by hand to post or repost any edition.
+
+### Kindle and other e-readers (optional)
+
+`opds.xml` on the site is an OPDS catalog of the last 14 editions. In [KOReader](https://koreader.rocks): Search > OPDS catalog, then from the top-left menu:
+
+1. **Add catalog**: any name, the URL `https://doylefermi-kv.github.io/the-news/opds.xml`, and tick **Sync catalog**.
+2. **Set sync folder**: where the papers go.
+3. **Sync all catalogs**: downloads every edition you don't have. This is the only step to repeat.
 
 ## Running it locally
 

@@ -4,16 +4,16 @@ import type { Edition, Story } from "./types.ts";
 const ESC: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ESC[c]!);
 /** Escaped prose with typographic quotes. Not for code, versions or package names. */
-const prose = (s: string) => esc(s.replace(/(^|[\s([—–])"/g, "$1“").replace(/"/g, "”").replace(/(^|[\s([“—–])'(?=\S)/g, "$1‘").replace(/'/g, "’")).replace(/`([^`]+)`/g, "<code>$1</code>");
-const note = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
-const href = (u: string) => (/^https?:\/\//i.test(u) ? esc(u) : "#");
-const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+export const prose = (s: string) => esc(s.replace(/(^|[\s([—–])"/g, "$1“").replace(/"/g, "”").replace(/(^|[\s([“—–])'(?=\S)/g, "$1‘").replace(/'/g, "’")).replace(/`([^`]+)`/g, "<code>$1</code>");
+export const note = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+export const href = (u: string) => (/^https?:\/\//i.test(u) ? esc(u) : "#");
+export const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 
 const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { ...o, timeZone: "UTC" });
-const long = fmt({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
-const short = fmt({ weekday: "short", day: "numeric", month: "short" });
-const at = (d: string) => new Date(`${d.slice(0, 10)}T12:00:00Z`);
-const nf = new Intl.NumberFormat("en-GB");
+export const long = fmt({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
+export const short = fmt({ weekday: "short", day: "numeric", month: "short" });
+export const at = (d: string) => new Date(`${d.slice(0, 10)}T12:00:00Z`);
+export const nf = new Intl.NumberFormat("en-GB");
 
 export interface Page { slug: string; title: string; tab: string; n: number }
 
@@ -57,7 +57,7 @@ ${rows.map((r) => `<tr><th scope="row"><a href="https://github.com/${esc(r.repo)
 <td>${r.breaking ? `<strong class="flag">Breaking</strong> ` : ""}${note(r.summary)}</td></tr>`).join("\n")}</tbody>`).join("\n")}</table>`;
 }
 
-const ECO: Record<string, string> = { npm: "npm", pip: "PyPI", go: "Go", rust: "crates.io", actions: "GitHub Actions" };
+export const ECO: Record<string, string> = { npm: "npm", pip: "PyPI", go: "Go", rust: "crates.io", actions: "GitHub Actions" };
 const advisoryTable = (e: Edition) => e.advisories.length ? `<section class="desk"><h2 class="label">Advisories</h2>
 <table class="listing advisories"><thead><tr><th scope="col">Severity</th><th scope="col">Package</th><th scope="col">Fixed in</th><th scope="col">What to do</th></tr></thead><tbody>
 ${e.advisories.map((a) => `<tr><td><strong class="${a.severity === "high" ? "" : "flag"}">${esc(a.severity[0]!.toUpperCase() + a.severity.slice(1))}</strong></td>
@@ -67,11 +67,13 @@ ${e.advisories.map((a) => `<tr><td><strong class="${a.severity === "high" ? "" :
 
 const tokens = (n: number) => (n >= 1e6 ? `${+(n / 1e6).toFixed(1)}M` : `${Math.round(n / 1000)}K`);
 const usd = (n: number) => `$${n < 1 ? +n.toFixed(3) : +n.toFixed(2)}`;
+export const terms = (m: Edition["models"][number]) =>
+  [m.open ? "Open weights" : "", m.context ? `${tokens(m.context)} context` : "", m.priceIn && m.priceOut ? `${usd(m.priceIn)} in, ${usd(m.priceOut)} out` : ""].filter(Boolean);
 const modelTable = (e: Edition) => e.models.length ? `<section class="desk"><h2 class="label">New models this week</h2>
 <table class="listing models"><thead><tr><th scope="col">Model</th><th scope="col">Kind</th><th scope="col">Out</th><th scope="col">Terms</th><th scope="col">What it is</th></tr></thead><tbody>
 ${e.models.map((m) => `<tr><th scope="row"><a href="${href(m.url)}">${esc(m.name)}</a><small>${esc(m.maker)}</small></th>
 <td class="num">${esc(m.kind)}</td><td class="num">${short.format(at(m.addedAt))}</td>
-<td class="num">${[m.open ? "Open weights" : "", m.context ? `${tokens(m.context)} context` : "", m.priceIn && m.priceOut ? `${usd(m.priceIn)} in, ${usd(m.priceOut)} out` : ""].filter(Boolean).map((x) => `<small>${x}</small>`).join("") || "<small>See listing</small>"}</td>
+<td class="num">${terms(m).map((x) => `<small>${x}</small>`).join("") || "<small>See listing</small>"}</td>
 <td>${note(m.summary)}</td></tr>`).join("\n")}</tbody></table><p class="meta">Language models as listed on OpenRouter, priced per million tokens. Speech, image and video models from Hugging Face.</p></section>` : "";
 
 const tables = (e: Edition, slug: string) => (slug === "security" ? advisoryTable(e) : slug === "models" ? modelTable(e) : "");
@@ -161,7 +163,8 @@ function head(title: string, description: string, root: string, canonical: strin
 </head>`;
 }
 
-const colophon = (e?: Edition) => `<footer class="colophon"><p>${e ? `This edition was selected and written by an AI model from ${nf.format(e.stats.itemsRead)} items across ${e.stats.sourcesRead} sources. ` : ""}Every story links to its sources. Check them before acting on anything important.${e?.stats.sourcesFailed.length ? ` Unreachable this time: ${esc(e.stats.sourcesFailed.join(", "))}.` : ""}</p></footer>`;
+export const colophonText = (e?: Edition) => `${e ? `This edition was selected and written by an AI model from ${nf.format(e.stats.itemsRead)} items across ${e.stats.sourcesRead} sources. ` : ""}Every story links to its sources. Check them before acting on anything important.${e?.stats.sourcesFailed.length ? ` Unreachable this time: ${esc(e.stats.sourcesFailed.join(", "))}.` : ""}`;
+const colophon = (e?: Edition) => `<footer class="colophon"><p>${colophonText(e)}</p></footer>`;
 
 export function renderPage(e: Edition, p: Page, o: { root: string; number: number; prev?: Edition; next?: Edition; hasPdf: boolean }): string {
   const pages = pagesOf(e);
@@ -181,7 +184,7 @@ export function renderPage(e: Edition, p: Page, o: { root: string; number: numbe
 <details class="picker"><summary><span class="d-long">${date}</span><span class="d-short">${short.format(at(e.date))}</span></summary><div class="calendar"><a href="${o.root}archive/">All editions</a></div></details>
 ${step(o.next, "next", "&#8594;", "Next edition")}</div>
 <ol class="pages">${pages.map((x) => `<li><a href="${link(x)}"${x === pages[i] ? ' aria-current="page"' : ""}><span>${x.n}</span> ${esc(x.tab)}</a></li>`).join("")}</ol>
-${o.hasPdf ? `<a class="pdf" href="${o.root}${e.date}/the-news-${e.date}.pdf" download>Download PDF</a>` : ""}
+<div class="get">${o.hasPdf ? `<a href="${o.root}${e.date}/the-news-${e.date}.pdf" download aria-label="Download PDF">PDF</a>` : ""}<a href="${o.root}${e.date}/the-news-${e.date}.epub" download aria-label="Download EPUB for e-readers">EPUB</a></div>
 </nav>
 ${isFront ? `<header class="masthead"><a href="${o.root}">The News</a>
 <p><span>${e.kind === "weekend" ? "Weekend edition" : `No. ${o.number}`}</span><span>${date}</span><span>${pages.length} pages</span></p></header>`
@@ -226,7 +229,7 @@ export function renderArchive(editions: Edition[], pdfs: Set<string>): string {
 <body data-root="../">
 <header class="folio"><a href="../">The News</a><h1>All editions</h1><p>${editions.length} so far</p></header>
 <main class="archive">${[...months].map(([m, es]) => `<section><h2 class="label">${fmt({ month: "long", year: "numeric" }).format(at(`${m}-01`))}</h2>
-${es.map((e) => `<article><p class="meta"><a href="../${e.date}/">${short.format(at(e.date))}</a>${e.kind === "weekend" ? ", weekend" : ""}${pdfs.has(e.date) ? `, <a href="../${e.date}/the-news-${e.date}.pdf" download>PDF</a>` : ""}</p>
+${es.map((e) => `<article><p class="meta"><a href="../${e.date}/">${short.format(at(e.date))}</a>${e.kind === "weekend" ? ", weekend" : ""}${pdfs.has(e.date) ? `, <a href="../${e.date}/the-news-${e.date}.pdf" download>PDF</a>` : ""}, <a href="../${e.date}/the-news-${e.date}.epub" download>EPUB</a></p>
 <div><h3><a href="../${e.date}/">${esc(e.stories[0]!.headline)}</a></h3><p>${esc(e.summary)}</p></div></article>`).join("\n")}</section>`).join("\n")}</main>
 ${colophon()}
 </body></html>`;

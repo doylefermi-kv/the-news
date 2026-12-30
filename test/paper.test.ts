@@ -1,7 +1,9 @@
+import { XMLValidator } from "fast-xml-parser";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { compareVersions, parseFeed, parseOpenRouter } from "../src/collect.ts";
+import { epubFiles, renderOpds } from "../src/epub.ts";
 import { pagesOf, renderPage, renderPrint, rows } from "../src/render.ts";
 import { DIST, loadEditions } from "../src/store.ts";
 import { publishedOn, articleText, canonicalUrl, dayIn, dropSentencesWith, htmlToText, unsupportedNumbers } from "../src/text.ts";
@@ -68,7 +70,7 @@ test("scraped markup cannot reach the page", () => {
     talk: [{ title: x, text: x, url: "https://a.com", discussion: "https://b.com", points: 1 }],
     stats: { itemsRead: 1, sourcesRead: 1, sourcesFailed: [x], from: "" },
   };
-  const html = [...pagesOf(e).map((p) => renderPage(e, p, { root: "../", number: 1, hasPdf: false })), renderPrint(e, 1)].join("");
+  const html = [...pagesOf(e).map((p) => renderPage(e, p, { root: "../", number: 1, hasPdf: false })), renderPrint(e, 1), ...epubFiles(e).map((f) => f[1]), renderOpds([e])].join("");
   assert.ok(!html.includes("<img"));
   assert.ok(!html.includes("javascript:"));
 });
@@ -93,4 +95,26 @@ test("every internal link in the built site resolves", { skip: !existsSync(DIST)
       if (u.hash) assert.ok(readFileSync(path, "utf8").includes(`id="${u.hash.slice(1)}"`), `${f} -> ${raw}`);
     }
   }
+});
+
+test("every EPUB is well formed and its contents links resolve", () => {
+  for (const e of loadEditions()) {
+    const files = new Map(epubFiles(e));
+    assert.equal([...files.keys()][0], "mimetype");
+    for (const [name, body] of files) if (/\.(xhtml|xml|opf)$/.test(name)) assert.equal(XMLValidator.validate(body), true, `${e.date} ${name}`);
+    for (const [, path, id] of files.get("OEBPS/nav.xhtml")!.matchAll(/<a href="([^"#]+)#?([^"]*)"/g)) {
+      const target = files.get(`OEBPS/${path}`);
+      assert.ok(target && (!id || target.includes(`id="${id}"`)), `${path}#${id}`);
+    }
+    for (const s of e.stories) assert.equal([...files.values()].filter((f) => f.includes(`<div class="story`) && f.includes(`id="${s.id}"`)).length, 1);
+  }
+});
+
+test("the e-reader catalog is newest first, with one EPUB per edition", () => {
+  const [e] = loadEditions();
+  const days = Array.from({ length: 20 }, (_, i) => ({ ...e!, date: `2026-01-${String(i + 1).padStart(2, "0")}` }));
+  const xml = renderOpds(days);
+  assert.equal(XMLValidator.validate(xml), true);
+  const links = [...xml.matchAll(/the-news-(\S+?)\.epub/g)].map((m) => m[1]);
+  assert.deepEqual(links, days.slice(-14).reverse().map((d) => d.date));
 });

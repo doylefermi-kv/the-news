@@ -1,5 +1,6 @@
-import { copyFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { DIST, EDITIONS, ROOT, loadEditions, write } from "./store.ts";
+import { renderEpub, renderOpds } from "./epub.ts";
 import { pagesOf, renderArchive, renderFeed, renderPage, renderPrint } from "./render.ts";
 
 const editions = loadEditions();
@@ -28,11 +29,13 @@ editions.forEach((e, i) => {
   const base = { number: i + 1, prev: editions[i - 1], next: editions[i + 1], hasPdf: pdfs.has(e.date) || process.argv.includes("--expect-pdf") };
   for (const p of pages) write(`${DIST}${e.date}/${p.slug ? `${p.slug}/` : ""}index.html`, renderPage(e, p, { ...base, root: p.slug ? "../../" : "../" }));
   write(`${DIST}${e.date}/print.html`, renderPrint(e, i + 1));
+  writeFileSync(`${DIST}${e.date}/the-news-${e.date}.epub`, renderEpub(e));
   if (pdfs.has(e.date)) copyFileSync(`${EDITIONS}${e.date}.pdf`, `${DIST}${e.date}/the-news-${e.date}.pdf`);
   if (i === editions.length - 1) write(`${DIST}index.html`, renderPage(e, pages[0]!, { ...base, root: "./" }));
 });
 write(`${DIST}archive/index.html`, renderArchive(editions, pdfs));
 write(`${DIST}editions.json`, JSON.stringify(editions.map((e) => e.date)));
 write(`${DIST}feed.xml`, renderFeed(editions));
+write(`${DIST}opds.xml`, renderOpds(editions));
 write(`${DIST}.nojekyll`, "");
 console.log(`Built ${editions.length} edition(s).`);
