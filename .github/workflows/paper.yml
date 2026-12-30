@@ -2,9 +2,11 @@ name: Paper
 
 on:
   schedule:
-    # 06:17 IST, Monday to Saturday. Off the hour, when GitHub's queue is shorter.
-    - cron: "47 0 * * 1-6"
-    # 08:17 IST. Only does anything if the first run failed or never started.
+    # Cron is in UTC, so the early runs fall on the day before: Sunday to Friday there is Monday to Saturday here.
+    # 04:47 IST, to be out by 05:30 even when GitHub starts late.
+    - cron: "17 23 * * 0-5"
+    # 05:17 and 08:17 IST. These only do anything if no earlier run got the paper out.
+    - cron: "47 23 * * 0-5"
     - cron: "47 2 * * 1-6"
   workflow_dispatch:
     inputs:
@@ -36,6 +38,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main # not the commit that queued this run, which may predate an edition published while it waited
       - uses: actions/setup-node@v7
         with:
           node-version: 24
