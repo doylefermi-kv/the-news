@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { XMLParser } from "fast-xml-parser";
 import { FEEDS, HF_TASKS, HN_SEARCHES, PROJECTS, SECTIONS, type Feed, type StorySection } from "./config.ts";
-import { articleText, canonicalUrl, clip, decodeEntities, htmlToText } from "./text.ts";
+import { articleText, canonicalUrl, clip, decodeEntities, htmlToText, publishedOn } from "./text.ts";
 import type { Advisory, Item, NewModel, Release, Repo } from "./types.ts";
 
 const UA = "Mozilla/5.0 (compatible; the-news-reader/1.0)";
@@ -158,7 +158,8 @@ export async function collectItems(from: Date, weekend: boolean, seen: Set<strin
   ]);
   // Same link from two places: keep the first (a feed), but carry over the HN points and thread.
   const byUrl = new Map<string, Item>();
-  for (const item of [...feeds.flat(), ...searches.flat(), ...hn, ...hf.items]) {
+  const posts = await dropOldPosts(feeds.flat().filter((i) => !seen.has(i.url)), since);
+  for (const item of [...posts, ...searches.flat(), ...hn, ...hf.items]) {
     if (seen.has(item.url)) continue;
     const prior = byUrl.get(item.url);
     if (prior) { prior.points ??= item.points; prior.discussion ??= item.discussion; }
@@ -166,6 +167,20 @@ export async function collectItems(from: Date, weekend: boolean, seen: Set<strin
   }
   const items = [...byUrl.values()].map((i, n) => ({ ...i, id: `n${n + 1}` }));
   return { items, failed, sources: FEEDS.length + 3, models: [...llms, ...hf.models] };
+}
+
+/** Some blogs put the date of the last edit in their feed, so an old post looks new. Believe the page instead. */
+async function dropOldPosts(items: Item[], since: (hint: StorySection) => Date): Promise<Item[]> {
+  const fresh = await pool(items, 16, async (i) => {
+    try {
+      const r = await fetch(i.url, { signal: AbortSignal.timeout(10_000), headers: { "user-agent": UA } });
+      const published = r.ok ? publishedOn(await r.text()) : undefined;
+      if (!published || +published >= +since(i.hint) - 2 * 86_400_000) return true;
+      console.log(`  - old post, skipped: ${i.source}, ${published.toISOString().slice(0, 10)}: ${i.title}`);
+      return false;
+    } catch { return true; } // no answer: the feed's date stands
+  });
+  return items.filter((_, n) => fresh[n]);
 }
 
 /** Full article text, falling back to whatever the feed carried. */

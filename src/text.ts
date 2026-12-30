@@ -33,6 +33,15 @@ export function articleText(html: string): string {
   return best.length > 600 ? best : htmlToText(html);
 }
 
+/** When a page says it was first published. With several dates on it, the newest, so a sidebar link can't age it. */
+export function publishedOn(html: string): Date | undefined {
+  const day = /\d{4}-\d{2}-\d{2}/;
+  const meta = html.match(/<meta\b[^>]*\barticle:published_time\b[^>]*>/i)?.[0].match(day)?.[0];
+  const found = meta ?? [...html.matchAll(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/g)].map((m) => m[1]!).sort().at(-1);
+  const date = new Date(`${found}T23:59:59Z`);
+  return Number.isNaN(+date) ? undefined : date;
+}
+
 export function canonicalUrl(url: string): string {
   try {
     const u = new URL(url);

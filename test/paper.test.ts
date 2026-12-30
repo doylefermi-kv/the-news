@@ -4,7 +4,7 @@ import test from "node:test";
 import { compareVersions, parseFeed, parseOpenRouter } from "../src/collect.ts";
 import { pagesOf, renderPage, renderPrint, rows } from "../src/render.ts";
 import { DIST, loadEditions } from "../src/store.ts";
-import { articleText, canonicalUrl, dayIn, dropSentencesWith, htmlToText, unsupportedNumbers } from "../src/text.ts";
+import { publishedOn, articleText, canonicalUrl, dayIn, dropSentencesWith, htmlToText, unsupportedNumbers } from "../src/text.ts";
 import type { Edition } from "../src/types.ts";
 
 test("numbers missing from the source are caught, formatting differences are not", () => {
@@ -29,6 +29,14 @@ test("rss and atom both parse", () => {
   assert.deepEqual([r!.title, r!.url, r!.body], ["A & B", "https://a.com/1", "Hi"]);
   const [a] = parseFeed(`<feed><entry><title type="html">T</title><link rel="self" href="https://a.com/self"/><link rel="alternate" href="https://a.com/2"/><updated>2026-12-29T10:00:00Z</updated></entry></feed>`, feed);
   assert.equal(a!.url, "https://a.com/2");
+});
+
+test("an edited old post is dated by when it was first published", () => {
+  const day = (html: string) => publishedOn(html)?.toISOString().slice(0, 10);
+  assert.equal(day('{"dateModified": "2026-12-29T03:12:48.965Z", "datePublished": "2026-07-22T16:55:00.000Z"}'), "2026-07-22");
+  assert.equal(day('<meta content="2026-12-29T10:00:00Z" property="article:published_time"> "datePublished":"2025-01-01"'), "2026-12-29");
+  assert.equal(day('"datePublished":"2026-12-29" "datePublished":"2024-02-02"'), "2026-12-29");
+  assert.equal(day("<p>No date here</p>"), undefined);
 });
 
 test("versions compare numerically and the paper's day is local", () => {
