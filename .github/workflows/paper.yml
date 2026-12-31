@@ -3,7 +3,7 @@ name: Paper
 on:
   schedule:
     # A late backup: apps-script/ starts the paper on time, as GitHub runs schedules hours late.
-    # 04:47 IST, Monday to Saturday (cron is in UTC, so the day before). Does nothing if the paper is out.
+    # 04:47 IST, Monday to Saturday (cron is in UTC, so the day before). Stops at the check job if the paper is out.
     - cron: "17 23 * * 0-5"
   workflow_dispatch:
     inputs:
@@ -25,7 +25,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      out: ${{ steps.today.outputs.out }}
+    steps:
+      - name: Has a run today already got the paper out?
+        id: today
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/paper.yml/runs" -f status=success \
+            -f "created=>=$(TZ=Asia/Kolkata date +%FT00:00:00+05:30)" --jq '[.workflow_runs[] | select(.event != "push")] | length')
+          echo "$runs successful runs today"
+          if [ "$runs" -gt 0 ]; then echo "out=true" >> "$GITHUB_OUTPUT"; fi
+
   publish:
+    needs: check
+    # Runs unless the check says the paper is out, so also when the check was skipped or failed.
+    if: ${{ !cancelled() && needs.check.outputs.out != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:
@@ -79,7 +101,7 @@ jobs:
   slack:
     needs: publish
     # A redo replaces the edition quietly; run the Slack workflow by hand to repost it.
-    if: github.event_name != 'push' && !inputs.force
+    if: ${{ !cancelled() && needs.publish.result == 'success' && github.event_name != 'push' && !inputs.force }}
     uses: ./.github/workflows/slack.yml
     with:
       once: true
