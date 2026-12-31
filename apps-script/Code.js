@@ -64,7 +64,8 @@ function github(url, body) {
   const response = UrlFetchApp.fetch(url, {
     method: body ? "post" : "get",
     contentType: "application/json",
-    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
+    // Older API versions, including the default, do not return the id of a run they start.
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2026-03-10" },
     muteHttpExceptions: true,
     ...(body && { payload: JSON.stringify(body) }),
   });
