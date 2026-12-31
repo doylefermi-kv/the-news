@@ -22,9 +22,21 @@ To change what the paper covers, edit `src/config.ts`: feeds, tracked projects, 
 2. Add the repository secrets `LLM_API_BASE` and `LLM_API_KEY` (any Anthropic-compatible endpoint). Optionally set the variable `LLM_MODEL`.
 3. Actions > Paper > Run workflow.
 
+### Starting on time
+
+GitHub starts scheduled runs hours late, so a Google Apps Script (`apps-script/`) starts the paper early each morning, Monday to Saturday, and waits for it. If it fails, Google emails you. GitHub's own schedule stays as a late backup.
+
+1. Create a project at [script.google.com](https://script.google.com) with the two files in `apps-script/`.
+2. Create a fine-grained GitHub token for this repository only, with **Actions: Read and write**. In the script's Project Settings, add it as the script property `GITHUB_TOKEN`.
+3. Run `setup` and allow access. It adds two daily triggers, at about 04:20 and 04:55 IST; the second only does anything if the first failed. It needs permission only to connect to an external service and to manage its own triggers.
+4. Under Triggers, edit both and set failure notifications to **immediately**.
+5. Run `tryIt` to check that it can start the paper.
+
+Every workflow is safe to run again: a paper that is already out is not rewritten, and `data/slack.txt` stops it being posted twice.
+
 ### Slack (optional)
 
-Each new edition's PDF can be posted to a channel by `.github/workflows/slack.yml`. Create a Slack app with the `files:write` bot scope, install it, invite it to the channel, then add the secret `SLACK_BOT_TOKEN` and the variable `SLACK_CHANNEL_ID`. Run the Slack workflow by hand to post or repost any edition.
+Each new edition's PDF can be posted once to a channel by `.github/workflows/slack.yml`. Create a Slack app with the `files:write` bot scope, install it, invite it to the channel, then add the secret `SLACK_BOT_TOKEN` and the variable `SLACK_CHANNEL_ID`. Run the Slack workflow by hand to post or repost any edition.
 
 ### Kindle and other e-readers (optional)
 

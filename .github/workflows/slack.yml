@@ -1,8 +1,13 @@
 name: Slack
 
-# Posts an edition's PDF to Slack. paper.yml calls this once per new edition; run it by hand to repost.
+# Posts an edition's PDF to Slack. paper.yml calls this after every run, and data/slack.txt (the last
+# edition posted) keeps it to one post per edition. Run it by hand to repost.
 on:
   workflow_call:
+    inputs:
+      once:
+        description: Do nothing if the latest edition has been posted
+        type: boolean
     secrets:
       SLACK_BOT_TOKEN:
         required: false
@@ -13,7 +18,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write # to note what was posted
 
 jobs:
   post:
@@ -23,6 +28,7 @@ jobs:
       SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
       CHANNEL: ${{ vars.SLACK_CHANNEL_ID }}
       DATE: ${{ inputs.date }}
+      ONCE: ${{ inputs.once }}
     steps:
       - name: Check setup
         id: setup
@@ -36,14 +42,33 @@ jobs:
           ref: main # the edition was committed after this run started
 
       - name: Write the message
+        id: message
         if: steps.setup.outputs.ready
-        run: bash .github/slack-message.sh > slack.json
+        run: |
+          bash .github/slack-message.sh > slack.json
+          date=$(basename "$(jq -r .file slack.json)" .pdf)
+          if [ "$ONCE" = true ] && [ "$date" = "$(cat data/slack.txt)" ]; then echo "$date is already in Slack."
+          else echo "date=$date" >> "$GITHUB_OUTPUT"; fi
 
       - name: Post the PDF
-        if: steps.setup.outputs.ready
+        if: steps.message.outputs.date
         uses: slackapi/slack-github-action@v4
         with:
           errors: true
           method: files.uploadV2
           token: ${{ secrets.SLACK_BOT_TOKEN }}
           payload-file-path: slack.json
+
+      - name: Note that it was posted
+        if: steps.message.outputs.date
+        env:
+          POSTED: ${{ steps.message.outputs.date }}
+        run: |
+          [[ "$POSTED" > "$(cat data/slack.txt)" ]] || exit 0 # an older edition, reposted
+          echo "$POSTED" > data/slack.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/slack.txt
+          git commit -m "Posted $POSTED to Slack"
+          git pull --rebase
+          git push
