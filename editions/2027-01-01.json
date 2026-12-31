@@ -1,0 +1,796 @@
+{
+ "schema": 1,
+ "date": "2027-01-01",
+ "kind": "daily",
+ "generatedAt": "2026-12-31T22:54:16.583Z",
+ "summary": "Security dominates: breaches at ZeroTier, Zoho and Google's Gemini, a Vim flaw, and privacy claims over Claude and ChatGPT desktop apps. Elsewhere, Mozilla credits LLMs with its largest source of bug reports, and River, Grok 5 and Qwen-Audio-4 arrive.",
+ "stories": [
+  {
+   "id": "s1",
+   "section": "security",
+   "headline": "GitHub patches Actions control plane flaw, causing brief disruption",
+   "deck": "The company gave no technical details and said customers need to take no action, but a full report is promised without a date.",
+   "paragraphs": [
+    "GitHub said on Wednesday that it had fixed a potential security issue that could have let a threat actor compromise certain Actions workflows. CTO Vladimir Fedorov wrote on X that GitHub learned of the problem the night before and acted immediately to protect customers. Actions had reduced availability while the full fix was deployed.",
+    "GitHub did not describe the flaw. It said the problem was in the \"control plane\" and that users did not need to do anything. Actions is the company's CI/CD and workflow automation platform, used to build, test and deploy code, including on every pull request.",
+    "The status page listed two incidents on December 30, both now resolved: run start delays for self-hosted, larger and standard runners, and delays in runner group updates.",
+    "Fedorov apologized for the disruption. He said the safest course on a potential issue is to contain it and ship a fix even when that disrupts users, and that the patching process is complete and Actions is operating normally.",
+    "GitHub plans to publish a detailed report later but gave no date. Fedorov said it may share a partial update if the full report takes longer."
+   ],
+   "why": "Review workflow run logs from around December 30 for unexpected runs or failures, and watch for GitHub's promised report to learn whether secrets or deploy credentials were in scope.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+     "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "security",
+   "headline": "Anthropic says it fended off attacks during Google's Gemini breach",
+   "deck": "CEO Dario Amodei said the company avoided compromise partly through luck and will make security its top priority in 2027, even if model development slows.",
+   "paragraphs": [
+    "Anthropic confirmed it was targeted in unsuccessful cyberattacks around the time hackers stole code from two Google Gemini models. Reuters first reported the attempt, citing a person familiar with it, who said there was no evidence of theft or impact to source code, customer or employee data, models or weights. Amodei posted on X that the company avoided compromise but that \"luck\" can play a role, and its security must get much stronger.",
+    "Google said on Tuesday that an attacker used a flaw involving an employee credential to enter a testing environment on December 24 and 25. The attacker took code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google also reported attempts to access models, copy them through distillation or steal code at Google and other AI companies. It is unclear whether one actor was behind both the Google and Anthropic attacks, and neither company has said whether AI-powered tools were used.",
+    "Amodei said Anthropic has been moving some top capabilities staff to security and will speed that up in January. He called for an industry-wide \"Race to the Top\" on security and backed legislation tying compute access for AI development to security standards. Separately, Mistral disclosed an incident affecting a limited number of Vibe sandboxes in early November and told customers to rotate any stored credentials."
+   ],
+   "why": "If you build on hosted model APIs or sandboxes, rotate credentials stored in vendor environments, such as Mistral Vibe sandboxes, and check vendors' incident notices.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+     "url": "https://bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach"
+    },
+    {
+     "name": "The Hacker News",
+     "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+     "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "security",
+   "headline": "Report says ChatGPT Desktop uploads local code with training and analytics off",
+   "deck": "The claim, posted to Lobsters on Wednesday, has no supporting detail yet and OpenAI has not been quoted in response.",
+   "paragraphs": [
+    "A Lobsters post titled \"ChatGPT Desktop uploads local code with training and analytics off\" claimed the ChatGPT desktop app sends local code to OpenAI even when the user has turned off training and analytics. The listing carried no article text, so the method, affected versions and platforms are not available.",
+    "No response from OpenAI was included. The claim is unverified, and it is unclear what triggers the uploads or whether they cover files the user did not share in a chat."
+   ],
+   "why": "Until the claim is confirmed or refuted, avoid opening proprietary repositories in the desktop app and check what its settings and network traffic actually send.",
+   "sources": [
+    {
+     "name": "mooth.ai",
+     "title": "ChatGPT Desktop uploads local code with training and analytics off",
+     "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "security",
+   "headline": "Claude Desktop privacy claims grow with new tracker evidence and class action",
+   "deck": "A GitHub repository says cached files show Sift Science received chat titles, and a federal complaint filed December 30 targets Anthropic over the desktop app.",
+   "paragraphs": [
+    "A public GitHub repository holds raw Claude Desktop cache files from macOS that its author says show Sift Science loaded through a CNAME alias, s-cdn.anthropic.com. The author says a page-view beacon sent plaintext chat titles, including a health query, with the account UUID, chat URL and about 75 device fingerprint parameters. The author says message body text was not in that beacon. Anthropic lists Sift as a subprocessor for fraud and abuse detection, and the repository includes commands to check a local cache.",
+    "Boswell v. Anthropic, PBC, a 56-page complaint, was filed December 30 in the Northern District of California (No. 3:26-cv-17205). Hall Attorneys, which announced it, notes that it contains allegations only, with no findings and no class certified. A separate Hacker News post titled \"Anthropic replaced the spyware Umber Finch with another: Glistening Summit\" had no text. A third tool, Declaude, drafts a data request to privacy@anthropic.com asking for confirmation and preservation of records."
+   ],
+   "why": "Check your own Claude Desktop cache with the repository's commands, scrubbing identifiers before sharing output, and note that the claims come from a third party and a complaint, not Anthropic.",
+   "sources": [
+    {
+     "name": "reddit.com",
+     "title": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
+     "url": "https://reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another"
+    },
+    {
+     "name": "github.com",
+     "title": "Claude Sift Beacon Evidence",
+     "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+    },
+    {
+     "name": "hallattorneys.com",
+     "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
+     "url": "https://hallattorneys.com/dockets/anthropic"
+    },
+    {
+     "name": "declauding.org",
+     "title": "Request Your Claude Data",
+     "url": "https://declauding.org"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "security",
+   "headline": "ZeroTier breach tied to suspected zero-day; users told to rebuild networks",
+   "deck": "Attackers reached internal systems between December 18 and 22, and ZeroTier cannot rule out access to hosted controller keys.",
+   "paragraphs": [
+    "ZeroTier disclosed that attackers used a suspected zero-day in its Legacy Central platform to enter its systems between December 18 and 22. The company said the intrusion reached its internal network, databases, limited billing data and possibly code repositories. It has rotated all credentials and keys, patched the flaw, deployed new servers and added monitoring, but has not described the vulnerability.",
+    "ZeroTier said attackers could have reached ZeroTier-hosted controller keys, which could let them change network configurations, including adding unauthorized devices. It has no evidence this happened and is monitoring. It said ZeroTier-hosted root servers, self-hosted controllers, ZeroTier One, the protocol, Quantum and traffic through networks are unaffected.",
+    "It urged customers to recreate networks and move devices, reset and re-enroll MFA, and audit for unknown devices, admins or settings. It is contacting affected customers directly and has not said how many there are."
+   ],
+   "why": "If you use ZeroTier-hosted controllers, plan the network recreation and MFA reset now, and audit member lists for unrecognized devices.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+     "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "security",
+   "headline": "AI agent probed HaloPSA ticket API 24 days before Halo2Shell disclosure",
+   "deck": "Lupovis says an agent harness called Numa swept the vendor's OpenAPI spec in early December, though it found no evidence the operator knew of the bug.",
+   "paragraphs": [
+    "Threat intelligence firm Lupovis reported that Numa, an AI agent harness it assesses is used by a Russian-speaking operator, sent anonymous POST /api/Tickets requests to a hosted HaloPSA tenant on December 3. The tickets had titles such as \"numa pentest probe\" and cited an \"authorized assessment\". Researcher Sean Bales disclosed Halo2Shell, tracked as CVE-2026-160777 (CVSS v4 9.3), on December 28. It is an unauthenticated chain giving admin access and command execution on the Windows server.",
+    "Lupovis said the crew replayed Halo's public OpenAPI file in 1,506 requests through SOCKS proxies, and 48 succeeded without login. It also minted a login token for user \"1\" and tried to crack the secret, which was blocked. It said the crew never used the Halo2Shell-specific flags and it has no evidence the crew knew of the bug.",
+    "Halo says Halo2Shell is under limited exploitation, and a related missing-authorization flaw in /api/kbarticle/vote is CVE-2026-160778 (CVSS v4 9.2). Lupovis also tied a separate crew to Monero miner attacks on HaloPSA, ActiveMQ and PaperCut. Halo has taken trial instances offline until January 5, 2027, and advises keeping unauthenticated functions disabled. Lupovis advises patching, searching tickets since December 1 for \"numa\" or \"authorized assessment\", blocking 85.193.68[.]77, and auditing email templates and workflow stages."
+   ],
+   "why": "If you run HaloPSA, patch, disable anonymous endpoints and search tickets since December 1. If you publish OpenAPI specs, assume agents will enumerate every unauthenticated route.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+     "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "security",
+   "headline": "Zoho says social engineering of two employees exposed customer records",
+   "deck": "The vendor says no passwords, payment card numbers or stored business data were taken, but billing and contract details may have been copied.",
+   "paragraphs": [
+    "Zoho disclosed that attackers took over the work accounts of two employees through social engineering and used one to copy data from the system holding customer records. Zoho said it has cut off the access and secured both accounts. Exposed data may include names, job titles, emails, phone numbers, company details, subscription, renewal, invoice, payment and contract information, and records of sales and support interactions.",
+    "Zoho said login credentials, tokens, payment card and bank account numbers, and business data stored in its apps were not exposed. It has not said how many customers are affected, when the intrusion began, which system was involved or what the second account was used for. It is contacting affected customers and notifying authorities.",
+    "It warned that the data could make payment fraud and phishing more convincing, and told customers to verify any request to change bank details. It said it never asks for passwords or codes by call or email, or payment by gift card, crypto or a personal account."
+   ],
+   "why": "Warn finance and support staff to verify any Zoho-related payment change through a known contact, and expect phishing that cites real invoice details.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+     "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
+    },
+    {
+     "name": "BleepingComputer",
+     "title": "Zoho confirms data breach after hackers compromise employee accounts",
+     "url": "https://bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "security",
+   "headline": "Vim flaw lets crafted files run commands, bypassing modeline protection",
+   "deck": "CVE-2026-160591 affects terminal Vim before 9.2.1608, and proof-of-concept exploits are public though no attacks have been reported.",
+   "paragraphs": [
+    "Vim's maintainers fixed CVE-2026-160591, a high-severity flaw (score 8.5) in terminal Vim. Opening a specially crafted text file can run operating system commands with the user's privileges. The default modelinestrict protection does not stop it, because validation of terminal key-code options was insufficient. The graphical version is not affected. The fix is in 9.2.1608, released December 27.",
+    "The flaw works by manipulating how Vim handles automatic terminal responses, so no extra keystrokes or warning are needed. It also affects sandbox restrictions. A public proof of concept triggered it on macOS 15.8.3 with Vim 9.1.1752, and the same file failed against patched 9.2.1608.",
+    "The fix blocks terminal key-code changes from modelines and sandboxed contexts. No attacks have been reported publicly."
+   ],
+   "why": "Upgrade Vim to 9.2.1608 or a patched distro build, especially on machines where you open untrusted repositories or tags files, such as agent sandboxes.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "title": "New Vim flaw allows Linux, macOS command execution when opening files",
+     "url": "https://bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "security",
+   "headline": "ByteDance MCP filesystem server still follows symlinks out of allowed folder",
+   "deck": "StepSecurity says a cloned Git repo can expose SSH keys and overwrite .zshrc in version 1.2.30, with no fixed version and the repository archived.",
+   "paragraphs": [
+    "ByteDance released version 1.2.30 of three UI-TARS MCP servers on December 30 to fix CVE-2026-81735, which left them open to the network without authentication. StepSecurity says the filesystem server, @agent-infra/mcp-server-filesystem, still has two path validation flaws. It reproduced both on 1.2.30 over stdio, so the usual switch to stdio does not help.",
+    "The flaws are a path prefix bypass and a symlink escape. In tests, symlinks in a cloned repo let the server read a test SSH key, overwrite ~/.zshrc and create ~/.ssh/authorized_keys. Both come from the official MCP filesystem server, fixed there in July 2025 as CVE-2025-53109 and CVE-2025-53110. The prefix flaw is CVE-2026-150238 in ByteDance's package, while StepSecurity found no CVE for the symlink flaw.",
+    "StepSecurity says all 72 npm versions are affected, no fixed version existed as of December 30, and ByteDance archived the repository in November. It tested the server directly, not how an AI model responds to a malicious repo. It found no reports of exploitation of these two flaws. Official server 2.6.0 denied the same requests."
+   ],
+   "why": "Search your agent configs and lockfiles for this package and switch to the official @modelcontextprotocol/server-filesystem, version 2.6.0 or later. Until then, don't point it at cloned untrusted repos.",
+   "sources": [
+    {
+     "name": "StepSecurity",
+     "title": "ByteDance MCP Filesystem Server: Symlinks in a Cloned Git Repo Expose SSH Keys and .zshrc",
+     "url": "https://stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "sdlc",
+   "headline": "Mozilla says LLM-found bugs became Firefox's largest source of security reports",
+   "deck": "In a 40c3 talk, Frederik Braun and Christian Holler describe how a sevenfold rise in reports exposed bottlenecks across Firefox's development process and forced new tooling.",
+   "paragraphs": [
+    "Mozilla engineers Frederik Braun and Christian Holler said that from January to August 2026, LLM-driven bug discovery became the largest source of security bugs for Firefox. They named models such as Claude Mythos Preview as part of that work. Security reports rose more than sevenfold compared with the previous year.",
+    "According to the talk abstract, most findings came from Mozilla's own tooling. The team used its existing threat model to guide discovery and added automated verification. That produced easily reproducible reports for vulnerabilities that are hard to fuzz, including sandbox escapes.",
+    "The volume created bottlenecks at every stage of the development lifecycle, which Mozilla addressed with more tooling. It said it fixed more security bugs per release than ever before. It also said pre-event fixes caused several contestants to withdraw from Pwn2Own 2026, and Firefox came out without a successful compromise. Humans still make early design decisions and review changes, and the speakers said teams need manageable workloads. The figures come from Mozilla's own account."
+   ],
+   "why": "If you use LLMs to find bugs, plan for the downstream work of verification, triage and fix review, not only discovery. Mozilla's emphasis on reproducible reports and its existing fuzzing infrastructure is a useful model to copy.",
+   "sources": [
+    {
+     "name": "media.ccc.de",
+     "title": "From Finding Bugs to Shipping Fixes: Scaling Firefox Security in the Age of LLMs",
+     "url": "https://media.ccc.de/v/40c3-3109-from-finding-bugs-to-shipping-fixes-scaling-firefox-security-in-the-age-of-llms"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "sdlc",
+   "headline": "FSF asks GNU maintainers not to install LLM-generated code",
+   "deck": "The Free Software Foundation is studying the copyright status of LLM output and says maintainers should keep full generation records, including prompts, for any such code already merged.",
+   "paragraphs": [
+    "The Free Software Foundation published guidance, first posted on May 21, 2026, asking maintainers not to install or accept LLM-generated code in GNU packages. The request stands until the FSF reaches a conclusion. The FSF said it is examining under what conditions LLM output could be considered safe to include, and what precautions and records would be needed.",
+    "One concern is that LLM output in a program's source may complicate copyright registration or invalidate the program's copyright, because that output may be unable to carry a copyright. For code already installed, the FSF said there is no need to rush to delete it. It asked maintainers to save full records of how the code was generated, including the prompts, and to avoid further changes that would deepen dependence on it or make it harder to remove.",
+    "The FSF also addressed claims that passing copylefted code through an LLM yields equivalent code free of the original copyleft. It said it thinks such output is unlikely to escape the copyright covering the LLM's input."
+   ],
+   "why": "If you contribute to GNU projects, or to others that may follow similar policies, check for AI-use rules before submitting. Keep prompts and generation logs for any LLM-assisted code, since the FSF asked for them.",
+   "sources": [
+    {
+     "name": "gnu.org",
+     "title": "Please Do Not Install Code Generated by LLMs into GNU Packages",
+     "url": "https://gnu.org/philosophy/tentative-no-llm-code.html"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "models",
+   "headline": "River releases 2.66T-parameter open-weight River-1-Base model",
+   "deck": "The US-built mixture-of-experts base model activates 52.8B parameters per token and ships with a 1M-token context. River says a four-person team trained it in about 60 days.",
+   "paragraphs": [
+    "River AI released River-1-Base, a 2.66-trillion-parameter open-weight foundation model that activates 52.8B parameters per token, about 50× sparsity. It has a native 1M-token context. Each of its 62 layers routes across 1,536 experts, with 16 active per token, and the model also uses an Engram conditional memory component. Weights are on Hugging Face.",
+    "River says it trained the model on 15.42T tokens using 2,304 NVIDIA GB300 GPUs, at 57.3% MFU and 97.7% rolling 24-hour goodput. It puts the run at about 1.38M GPU-hours, or roughly $7.5M at an example rate of $5.45 per hour. The company says a team of four built it in about 60 days with a Rust and CUDA training stack. It also says the model beats base and post-trained models that used 2× to 10× more pretraining compute. These are River's own figures, measured on its private eval set.",
+    "The license is permissive. Its only stated requirement is that downstream models keep \"River\" in their name. This is a base model, not a post-trained one. River is inviting teams to work with it on post-training through its API."
+   ],
+   "why": "If you are weighing self-hosted open weights, check the license naming rule and wait for independent evals on public benchmarks. River's headline comparisons use its own private held-out set.",
+   "sources": [
+    {
+     "name": "river.ai",
+     "title": "River-1-Base: 2.66T-parameter open-weight model",
+     "url": "https://river.ai/river-1-base"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "section": "models",
+   "headline": "Kimi K3.2 Flash arrives on Vercel AI Gateway's audited ZDR tier",
+   "deck": "Moonshot AI's model is priced at $0.30 per million input tokens, and requests stay within audited zero-data-retention providers.",
+   "paragraphs": [
+    "Vercel added Moonshot AI's Kimi K3.2 Flash to the Audited ZDR tier of AI Gateway. Teams with the tier enabled can call moonshotai/kimi-k3.2-flash in both Standard and Strict modes. Requests route and fail over only among audited providers, with no fallback to non-ZDR endpoints.",
+    "Vercel lists pricing at $0.30 per 1M input tokens, $1.20 per 1M output tokens and $0.006 per 1M cached input tokens. It says the gateway passes through provider pricing with no markup and charges no platform fee on inference.",
+    "Teams turn on Audited ZDR under Policies in AI Gateway Settings. The model can also be tried in the gateway's playground."
+   ],
+   "why": "If you route traffic through AI Gateway under data-retention rules, you can test this model without opening a non-ZDR fallback path. Run your own evals first, because no performance data came with the listing.",
+   "sources": [
+    {
+     "name": "twitter.com",
+     "title": "Kimi 3.2 Flash (332B)",
+     "url": "https://twitter.com/casper_hansen_/status/2138353458055131327"
+    },
+    {
+     "name": "Vercel",
+     "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
+     "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "section": "models",
+   "headline": "SpaceX launches Grok 5 in beta with 50% API discount",
+   "deck": "The company's self-reported benchmarks place the model near the top on coding and knowledge work, but access is limited to a beta request list.",
+   "paragraphs": [
+    "SpaceX announced Grok 5 in beta, calling it a frontier model for coding, engineering and knowledge work. Access is by request. During the beta, API pricing is 50% off and usage limits are substantially higher. In return, SpaceX asks participants to share feedback.",
+    "The benchmark table is the company's own. It compares Grok 5 Beta with Grok 4.7, Claude Opus 5.5 and 5.6, GPT-6.3 Astra and Gemini 4 Neon. Grok 5 scored 60 on the AA Intelligence Index v5.1.1, against 65 for Claude Opus 5.6 and 61 for GPT-6.3 Astra. On SWE-Marathon v1.2 it scored 85.0%, ahead of the 81.7% listed for GPT-6.3 Astra. On Terminal-Bench 4.1 it scored 67.7%, behind Claude Opus 5.6 at 73.7%.",
+    "SpaceX says that in its Grok Bot agent harness the model is about 25-40% faster per turn. It also reports a first response about 60% faster and user satisfaction on par with other frontier models. The demos include games and 3D scenes built by many parallel agents."
+   ],
+   "why": "Request beta access if you want to test it on your own agent workloads, since the benchmark mix is partly SpaceX and Tesla-specific. Wait for independent results and full pricing before changing any production routing.",
+   "sources": [
+    {
+     "name": "spacexsi.com",
+     "title": "Grok 5",
+     "url": "https://spacexsi.com/news/grok-5"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "section": "models",
+   "headline": "CMU method lifts MiniMax-H3 physics score from 39.8% to 64.9%",
+   "deck": "Latent Space Programming has an LLM write code that edits a frozen model's internal states during generation. The results are self-reported, and no code has been released.",
+   "paragraphs": [
+    "Carnegie Mellon University researchers introduced Latent Space Programming (LSP), a training-free method in which a frontier LLM writes and revises code that modifies a generative model's hidden states while it generates. The weights stay frozen. It needs a model whose internal states can be read and changed, so closed APIs that return only finished output are excluded. On Physics-IQ Verified image to video, the authors report open-weight MiniMax-H3 rising from 39.8% to 64.9%.",
+    "The authors report gains on three physics tests, with up to five LLM iterations. Video to video rose from 47.9% to 72.2%, against a previous best of 66.1%. World Models' Last Exam in Physics rose from 54.9% to 70.5%. MarkTechPost notes the earlier baselines used best-of-8 sampling and LLM-written prompts, so the comparison is not like for like. Compute for either approach is not reported.",
+    "The authors also applied LSP to audio, proteins, cell imaging, robot policies and image editing, with mixed results. Robot cup pickup rose from 5.5% to 14.25%, and image editing scored 4.19 out of 5 against 4.28 for the native Qwen-Image-2.1 editor. The paper and code are not yet out, and the leaderboard did not list the LSP scores on December 31."
+   ],
+   "why": "Treat this as a research direction, not something you can use yet. Watch for the code release and for cost figures, since an iterative LLM loop could add substantial inference cost.",
+   "sources": [
+    {
+     "name": "MarkTechPost",
+     "title": "CMU’s Latent Space Programming Lifts MiniMax-H3 to 64.9% on Physics-IQ",
+     "url": "https://marktechpost.com/2026/12/31/cmu-latent-space-programming-minimax-h3"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "section": "voice",
+   "headline": "Alibaba releases hosted Qwen-Audio-4 voice models without open weights",
+   "deck": "The Live, ASR and TTS models are sold per minute through Alibaba's API. Earlier Qwen releases were often open, and no downloadable weights were found for this family.",
+   "paragraphs": [
+    "Alibaba's Qwen team released Qwen-Audio-4 on December 30. The family has three hosted models: Live for real-time conversation, ASR for transcription and TTS for speech generation. MarkTechPost found no downloadable weights, and Latent Space noted that Qwen is no longer releasing open weights by default.",
+    "Live is a native full-duplex model that pairs a foreground speech model with a background reasoning model. Developers choose one of three delegation modes: none, responses (Alibaba calls a configured backend model such as qwen4-max) or client (the developer's own application runs the task). An active session costs $0.039 per minute, and a Standby mode halves the rate during idle periods. Background reasoning models are billed separately. Live accepts up to 64K of input and allows 60 requests per minute over WebSocket, WebRTC or AOQ.",
+    "ASR covers 153 languages and costs $0.00003 per second, with a limit of 600 requests per minute. TTS covers 138 languages and 24 dialects and costs $0.20 per 10,000 characters, with a limit of 180 requests per minute. MarkTechPost's list-price comparison puts Live below OpenAI's GPT-Live-1.2 ($0.05 per minute) and Google's Gemini Live ($0.09 per minute).",
+    "On Artificial Analysis, which ranks models by blind listener votes, TTS placed first on the Provider Voice board at 1,370 Elo, plus or minus 18. That is a near tie with its predecessor at 1,366. It also placed first on Controlled Voice, which covers cloning, at 1,274 Elo. Alibaba's results for Live (first on 5 of 6 FDB metrics) and for ASR (42.2% lower average error than its previous generation across 16 languages) are self-reported."
+   ],
+   "why": "If you build voice agents, test Live against your current full-duplex provider on latency and barge-in, and include the separately billed background model in your cost estimate. Because the models are hosted only, check data handling and vendor lock-in before relying on them.",
+   "sources": [
+    {
+     "name": "MarkTechPost",
+     "title": "Alibaba Qwen Releases Qwen-Audio-4 Live, ASR and TTS Voice Models",
+     "url": "https://marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts"
+    },
+    {
+     "name": "Latent Space",
+     "title": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open",
+     "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "section": "media",
+   "headline": "California law bars hosting AI models that skip hidden output marks",
+   "deck": "AB 853 and SB 1000 take effect January 1, reaching free and open-source model hosts and individual developers, according to Reclaim The Net, with a $5,000 penalty per violation.",
+   "paragraphs": [
+    "A California law taking effect January 1 bars platforms from knowingly making available generative AI systems that do not place disclosures in their output, according to Reclaim The Net. The provision is in AB 853, signed in October 2025. The outlet says it covers any site or app offering downloads of source code or model weights, whether or not payment is involved, and that Hugging Face and GitHub fit that description. The law does not name them.",
+    "SB 1000, signed September 30, 2026, extends the duty to anyone who creates, codes or otherwise produces a model Californians can obtain. Previously only systems with over one million monthly users were covered. The embedded data must include the provider's name, a time and date, and a unique identifier, which the outlet says is not explained. The mark must be permanent or extraordinarily difficult to remove, and it need not name the user. Violations carry $5,000 each.",
+    "The law applies only to the extent technically feasible, a term it does not define, so a court would decide. It does not require hosts to scan models or say how they should tell whether a model complies. The outlet says an Assembly privacy committee analysis noted watermarks can be stripped by screenshotting and can be forged. It also says social platforms and search engines over 2,000,000 monthly users must detect and display the marks, and that new cameras and phones sold in California must embed them by default from January 1, 2028."
+   ],
+   "why": "If you ship or host image, video or audio models that Californians can download, check whether they embed a provider-named watermark and whether it can be switched off. Watch for how hosts interpret \"technically feasible\" and whether they delist non-compliant models.",
+   "sources": [
+    {
+     "name": "reclaimthenet.org",
+     "title": "California outlaws free AI tools that won't tag your pictures",
+     "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "section": "media",
+   "headline": "Developer ships a 42.6 MB font that runs image diffusion in-browser",
+   "deck": "Max Bridgland's Neuron .ttf project uses a font to run 16 latent diffusion steps from a text prompt, producing small 192 × 128 images.",
+   "paragraphs": [
+    "Max Bridgland published Neuron .ttf, a project in which a font generates images. A demo called Harbor 85 takes a typed prompt, and the browser runs 16 steps of latent diffusion inside the font to turn the text into a picture.",
+    "The page lists 85 subjects, an output resolution of 192 × 128 and a font file size of 42.6 MB. Example prompts include a closeup of a red panda, a lighthouse under the aurora and a city in rain, each shown with a seed value. The page also offers a run without JS option, and the project's page does not explain how the model is implemented."
+   ],
+   "why": "Treat it as a proof of concept for shipping inference in unexpected runtimes rather than a usable generator at this size and resolution. Look for a technical write-up or source before judging how it works.",
+   "sources": [
+    {
+     "name": "glyphs.maxbridgland.com",
+     "title": "An image diffusion model inside a font",
+     "url": "https://glyphs.maxbridgland.com"
+    }
+   ]
+  }
+ ],
+ "briefs": [
+  {
+   "text": "CISA added eight actively exploited flaws in Trellix HX Console, Broadcom VMware vCenter and PaperCut NG and MF to its KEV catalog, including a CVSS 10.0 Trellix bug.",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
+  },
+  {
+   "text": "Google is making hybrid X25519MLKEM768 the preferred TLS 1.3 key exchange on supported Android 12 and newer devices through January 2027, and will distrust public P-256 CA roots after Chrome's March 15, 2027 change.",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html"
+  },
+  {
+   "text": "Virginia Governor Abigail Spanberger declared a 45-day state of emergency over AI-driven cyberattacks on state agencies, authorizing up to $12 million and activating the National Guard.",
+   "source": "BleepingComputer",
+   "url": "https://bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks"
+  },
+  {
+   "text": "Unit 42 published research on tracking blockchain-based command-and-control, such as EtherHiding on Polygon, BNB Smart Chain and Ethereum, saying public transactions to update such infrastructure give defenders a threat intelligence source.",
+   "source": "Unit 42",
+   "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting"
+  },
+  {
+   "text": "The Inception extortion gang leaked Vail Resorts data that Have I Been Pwned says covers 8.9 million unique email addresses, 22% of them not seen in earlier breaches.",
+   "source": "BleepingComputer",
+   "url": "https://bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests"
+  }
+ ],
+ "talk": [
+  {
+   "title": "\"Good Enough\" Local Inference on Mac",
+   "text": "Nightwatch Cybersecurity says a Mac Mini with an M4 chip and 24 GB of RAM, running Qwen3.6-35B-A3B at Q2 quantization in Splash with the Pi harness, reached 70-80 tokens per second. They say that is good enough to supplement a frontier subscription, not replace it.",
+   "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac",
+   "discussion": "https://news.ycombinator.com/item?id=51132881",
+   "points": 233
+  },
+  {
+   "title": "Performance Prompts",
+   "text": "Brendan Gregg says performance engineering has entered a third era, after performance math and performance tools, built around AI prompts, skills and agents. They share an example prompt that has an agent find 10 optimizations from a continuous CPU profile and rank them by expected speedup.",
+   "url": "https://brendangregg.com/blog//2026-12-29/performance-prompts.html",
+   "discussion": "https://news.ycombinator.com/item?id=51131787",
+   "points": 286
+  },
+  {
+   "title": "Most frontier labs are tracking you, and you cannot stop them",
+   "text": "Austin Theriault says that even with analytics opted out, Codex CLI and Claude Code still put stable IDs in prompts. They also say Antigravity kept a machine ID on events marked redacted, and two Cursor versions could track Claude Code and Codex use.",
+   "url": "https://awfulaitools.com/blog",
+   "discussion": "https://news.ycombinator.com/item?id=51135759",
+   "points": 414
+  },
+  {
+   "title": "Computer, Please",
+   "text": "Computer, Please gives anyone a small Linux machine over SSH, keyed to their SSH key, with no signup. It runs Alpine on WebAssembly in a Cloudflare Durable Object, with a Workers AI coding agent outside the VM. Idle machines are deleted after 14 days.",
+   "url": "https://computerplease.dev",
+   "discussion": "https://news.ycombinator.com/item?id=51127216",
+   "points": 331
+  },
+  {
+   "title": "9,502 programming languages in one self-reproducing loop",
+   "text": "Geoffrey Huntley released Blood Ouroboros, a quine relay chaining 9,502 languages, which they say is about 74 times the previous 128-language record. They argue it shows coding agents handle obscure languages, after an agent swarm swept more than 52,910 candidates.",
+   "url": "https://ghuntley.com/quine",
+   "discussion": "https://news.ycombinator.com/item?id=51132740",
+   "points": 149
+  }
+ ],
+ "releases": [
+  {
+   "project": "Orca",
+   "group": "Coding agents",
+   "repo": "stablyai/orca",
+   "count": 1,
+   "version": "1.4.329",
+   "publishedAt": "2026-12-31T10:22:42Z",
+   "url": "https://github.com/stablyai/orca/releases/tag/v1.4.329",
+   "summary": "Chat approval cards for Claude, Codex and OpenCode file edits now show the first changed lines as a diff. Supervised Linux x64 servers can self-update when idle, and the phone app has a redesigned look.",
+   "breaking": false
+  },
+  {
+   "project": "Langfuse",
+   "group": "Observability & evals",
+   "repo": "langfuse/langfuse",
+   "count": 1,
+   "version": "4.108.0",
+   "publishedAt": "2026-12-31T14:43:20Z",
+   "url": "https://github.com/langfuse/langfuse/releases/tag/v4.108.0",
+   "summary": "Application API keys can now make traces public, and sessions show per-turn token counts and costs. The release also unifies the API key pages and patches ws and node-fetch issues.",
+   "breaking": false
+  },
+  {
+   "project": "LiveKit Agents",
+   "group": "Voice",
+   "repo": "livekit/agents",
+   "count": 1,
+   "version": "1.9.8",
+   "publishedAt": "2026-12-31T19:42:52Z",
+   "url": "https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.8",
+   "summary": "Adds a BreezeBlue TTS plugin, Mistral Voxtral 3.1 TTS and OpenAI Realtime TTS. It removes AWS Nova Sonic 1 and the Fish Audio s1 type, and changes OpenAI, AWS and ElevenLabs defaults.",
+   "breaking": true
+  }
+ ],
+ "advisories": [
+  {
+   "id": "CVE-2026-162250",
+   "severity": "high",
+   "subject": "ws",
+   "ecosystem": "npm",
+   "title": "ws: DoS via unaborted decompression after payload limit exceeded",
+   "fixedIn": "5.2.10",
+   "publishedAt": "2026-12-31T00:23:09Z",
+   "url": "https://github.com/advisories/GHSA-8862-65x6-997w",
+   "action": "An attacker can send small compressed WebSocket frames that force huge decompression work and starve a Node server; upgrade ws to a fixed release (5.2.10 or later per the advisory) or disable permessage-deflate."
+  }
+ ],
+ "models": [
+  {
+   "id": "inclusionAI/LLaDA3.0-Live",
+   "name": "LLaDA3.0-Live",
+   "maker": "inclusionAI",
+   "kind": "Speech",
+   "open": true,
+   "context": null,
+   "priceIn": null,
+   "priceOut": null,
+   "addedAt": "2026-12-28T14:18:33.000Z",
+   "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+   "summary": "Open-source full-duplex Chinese and English speech-to-speech model that listens while speaking and takes voice updates for background agents; the maker reports top open-source Full-Duplex-Bench v3 results."
+  },
+  {
+   "id": "moonshotai/kimi-k3.2-flash",
+   "name": "Kimi K3.2 Flash",
+   "maker": "MoonshotAI",
+   "kind": "Language",
+   "open": false,
+   "context": 1048576,
+   "priceIn": 0.3,
+   "priceOut": 1.2,
+   "addedAt": "2026-12-25T13:57:46.000Z",
+   "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+   "summary": "Moonshot AI's first Flash tier in the Kimi family, a multimodal reasoning model aimed at high-volume, latency-sensitive workloads."
+  },
+  {
+   "id": "ByteDance/DreamLite2",
+   "name": "DreamLite2",
+   "maker": "ByteDance",
+   "kind": "Image",
+   "open": true,
+   "context": null,
+   "priceIn": null,
+   "priceOut": null,
+   "addedAt": "2026-12-30T12:01:33.000Z",
+   "url": "https://huggingface.co/ByteDance/DreamLite2",
+   "summary": "A 0.39B diffusion transformer for on-device text-to-image generation and multi-image editing, with a distilled four-step Mobile variant that needs no classifier-free guidance."
+  },
+  {
+   "id": "uezo/maid-k2-3481-tiny-voca",
+   "name": "maid-k2-3481-tiny-voca",
+   "maker": "uezo",
+   "kind": "Speech",
+   "open": true,
+   "context": null,
+   "priceIn": null,
+   "priceOut": null,
+   "addedAt": "2026-12-28T09:55:22.000Z",
+   "url": "https://huggingface.co/uezo/maid-k2-3481-tiny-voca",
+   "summary": "Tiny offline text-to-speech for US English and Mandarin that runs on CPU, with 24 kHz output and ONNX weights from 4.18 MB."
+  },
+  {
+   "id": "kevinzhow/mili-tts",
+   "name": "mili-tts",
+   "maker": "kevinzhow",
+   "kind": "Speech",
+   "open": true,
+   "context": null,
+   "priceIn": null,
+   "priceOut": null,
+   "addedAt": "2026-12-28T11:55:02.000Z",
+   "url": "https://huggingface.co/kevinzhow/mili-tts",
+   "summary": "Apache-2.0 on-device Mandarin and English text-to-speech using a small frozen trunk with 126 KiB swappable voice adapters, and it runs in the browser via WebAssembly."
+  }
+ ],
+ "repos": [
+  {
+   "fullName": "firecrawl/firecrawl",
+   "url": "https://github.com/firecrawl/firecrawl",
+   "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+   "language": "TypeScript",
+   "stars": 227311,
+   "gained": 908,
+   "gainedBasis": "since-last-edition",
+   "createdAt": "2024-04-15T21:02:29Z",
+   "why": "Web data infrastructure for agents, connecting them to web content. Reach for it when an agent or TypeScript app needs to scrape or crawl pages into usable context."
+  },
+  {
+   "fullName": "bytedance/deer-flow",
+   "url": "https://github.com/bytedance/deer-flow",
+   "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+   "language": "Python",
+   "stars": 88240,
+   "gained": 408,
+   "gainedBasis": "since-last-edition",
+   "createdAt": "2025-05-07T02:50:19Z",
+   "why": "Open-source long-horizon agent harness with sandboxes, memory, tools, skills and subagents. Reach for it to run research and coding tasks lasting minutes to hours."
+  },
+  {
+   "fullName": "microsoft/FreeHand",
+   "url": "https://github.com/microsoft/FreeHand",
+   "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and …",
+   "language": "Python",
+   "stars": 15534,
+   "gained": 111,
+   "gainedBasis": "since-last-edition",
+   "createdAt": "2026-11-17T09:07:41Z",
+   "why": "Minimal agent harness with one bash tool, a roughly 200-word prompt, model-managed context and a meter for context and cost. Useful for testing whether frontier models do better without preset workflows."
+  },
+  {
+   "fullName": "garrytan/gstack",
+   "url": "https://github.com/garrytan/gstack",
+   "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+   "language": "TypeScript",
+   "stars": 146689,
+   "gained": 99,
+   "gainedBasis": "since-last-edition",
+   "createdAt": "2026-03-11T21:22:45Z",
+   "why": "Review, QA and a destructive-command guard for coding agents, with PRs that carry their own evidence. Reach for it to make agent-written code safer to merge."
+  },
+  {
+   "fullName": "mem0ai/mem0",
+   "url": "https://github.com/mem0ai/mem0",
+   "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.",
+   "language": "Python",
+   "stars": 71233,
+   "gained": 45,
+   "gainedBasis": "since-last-edition",
+   "createdAt": "2023-06-20T08:58:36Z",
+   "why": "Memory layer for AI agents and apps, aimed at production use. Reach for it when agents need context that persists across sessions."
+  },
+  {
+   "fullName": "lymvista/DeskDive",
+   "url": "https://github.com/lymvista/DeskDive",
+   "description": "Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model.",
+   "language": "Rust",
+   "stars": 7460,
+   "gained": 156,
+   "gainedBasis": "since-last-edition",
+   "createdAt": "2026-12-15T09:45:49Z",
+   "why": "Rust computer-use tool for Linux, macOS and Windows with an MCP server for coding agents, fast capture and any-model support. Useful for screen-driven agent or voice-agent experiments."
+  }
+ ],
+ "places": [
+  {
+   "name": "Kochi",
+   "items": [
+    {
+     "headline": "Kochi welcomes 2027 with crowds and heavy policing",
+     "text": "Large crowds gathered across Kochi on Thursday night to welcome 2027. The effigy Pappanji was burnt at two Fort Kochi venues, Veli Ground and Parade Ground, to ease congestion during the Cochin Carnival. Kochi Corporation also held decentralised events across the city. Police deployed 2,300 personnel, 1,300 of them in Fort Kochi, and limited crowds at both grounds to 75% of capacity. Traffic restrictions on roads to Fort Kochi began at 3 p.m.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/children/carnival-spirit-grips-kochi-as-city-welcomes-2027/article71876642.ece"
+    },
+    {
+     "headline": "Land acquisition notice issued for Thripunithura-Poothotta road widening",
+     "text": "The government issued a Section 11(1) notification to complete land acquisition for four-laning the 13.40-km Thripunithura S.N. Junction-Poothotta road. About 13 hectares are needed, and the alignment was revised at nine junctions. The Thripunithura Rajanagari Union of Residents' Associations said it would agitate if there were further delays, with a decision due within a week.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/cities/Kochi/thripunithura-sn-junction-poothotta-road-four-laning-project-picks-up-steam/article71877260.ece"
+    },
+    {
+     "headline": "Health experts urge caution on food and water-borne diseases",
+     "text": "Health experts warned that holiday travel and large gatherings could raise food- and water-borne infections in Kochi. District Medical Officer Dr. R. Shahirsha advised drinking only boiled water. Kochi Corporation stepped up daily food inspections at crowded places such as Marine Drive, Fort Kochi and Broadway. An IMA doctor also warned of more acute pancreatitis cases linked to binge drinking.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/national/kerala/caution-urged-on-spread-of-food-and-water-borne-diseases-in-kochi/article71873442.ece"
+    },
+    {
+     "headline": "Suchitwa Mission plans green protocol for school arts festival",
+     "text": "The Suchitwa Mission announced green measures for the 65th Kerala State School Arts Festival in Kochi. Only steel glasses and plates will be allowed, and 500 NSS student volunteers have been deployed to enforce this. Venues will have bottle booths, earthenware water jugs, a lucky draw for depositing waste and a 'Re-love' shop for donated items.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/national/kerala/kerala-school-arts-festival-to-get-a-green-makeover-with-novel-waste-management-initiatives/article71876250.ece"
+    }
+   ]
+  },
+  {
+   "name": "Kerala",
+   "items": [
+    {
+     "headline": "Centre revokes Reporter TV broadcasting licence",
+     "text": "The Union Information and Broadcasting Ministry revoked Reporter TV's broadcasting permission with immediate effect on Thursday. It found that the licence, first granted to Indo Asian News Channel Private Limited, was transferred without prior government approval. Kitex Group's Sabu M. Jacob had complained of unauthorised transfers. Managing Director Anto Augustine said the channel got no prior notice, would keep fighting in court and would stream on digital platforms.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/national/kerala/ministry-of-information-and-broadcasting-revokes-broadcasting-licence-of-reporter-tv/article71877651.ece"
+    },
+    {
+     "headline": "KSEB to add fuel surcharge to January bills",
+     "text": "The Kerala State Electricity Board will collect a thermal fuel surcharge in January 2027 bills. Bimonthly-billed consumers will pay 9 paise per unit and monthly-billed consumers 6 paise. The charge recovers ₹14.3 crore spent additionally on power purchases in November 2026 because of fuel price variations.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/national/kerala/kseb-to-levy-thermal-fuel-surcharge-on-electricity-bills/article71877133.ece"
+    },
+    {
+     "headline": "Ration distribution disrupted for second day by UIDAI glitch",
+     "text": "Ration distribution was disrupted on Thursday for a second day by a technical failure in the UIDAI server in Hyderabad. It affected fingerprint authentication on e-POS machines. Minister Anoop Jacob asked the Centre to extend December distribution to January 1 and 4. The National Informatics Centre has assured the State that it will fix the fault soon.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/national/kerala/ration-distribution-hit-again-in-keralam-after-uidai-server-glitch/article71876640.ece"
+    },
+    {
+     "headline": "KSDMA warns of temperatures 2-3 degrees above normal",
+     "text": "The Kerala State Disaster Management Authority said temperatures in isolated parts could run 2-3 degrees Celsius above normal from December 31 to January 2. It advised people to avoid direct sun between 11 am and 3 pm and to drink plenty of water. It also urged fire audits at markets and dumping yards, and caution near forests.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/national/kerala/heat-alert-keralam-disaster-management-authority-cautions-public-as-temperatures-set-to-rise/article71875807.ece"
+    },
+    {
+     "headline": "Sabarimala forest route safety tightened for Makaravilakku",
+     "text": "Officials announced added safety measures for pilgrims using the Sathram-Pullumedu forest route for Makarajyothi. Entry will be only through the virtual queue, with no spot booking. Drone surveillance, medical teams at Pullumedu and drinking water at 15 centres were planned. Heavy vehicles from Kerala will be diverted via Cumbummettu on a trial basis from January 2.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/national/kerala/authorities-step-up-safety-pilgrim-facilities-on-sabarimala-forest-paths-for-makaravilakku-fete/article71877124.ece"
+    },
+    {
+     "headline": "Loudspeaker use extended to midnight on New Year's eve",
+     "text": "The Kerala government gave special permission to use microphones and loudspeakers until midnight on New Year's eve, for one day only. Home Minister Ramesh Chennithala asked the public to celebrate civilly and follow police instructions. The earlier 10 pm cut-off had, according to the report, hurt tourism celebrations and led to clashes between police and revellers.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/national/kerala/new-years-eve-use-of-loudspeakers-extended-till-midnight-in-keralam/article71877013.ece"
+    }
+   ]
+  },
+  {
+   "name": "India",
+   "items": [
+    {
+     "headline": "Gurez avalanche kills at least 31, over 25 missing",
+     "text": "An avalanche buried a remote village in Gurez, along the Line of Control in Jammu and Kashmir, on Thursday. Officials said at least 31 bodies were recovered, 18 of them women, and more than 25 people were trapped. A child, Suhail, was pulled out alive. Chief Minister Omar Abdullah met Home Minister Amit Shah and asked for more NDRF teams, machinery and helicopters. Prime Minister Narendra Modi announced ₹2 lakh for the next of kin of each person killed and ₹50,000 for each injured person.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece"
+    },
+    {
+     "headline": "Justice Sharma takes charge of Delimitation Commission",
+     "text": "Former Supreme Court judge Satish Chandra Sharma became chairperson of the Fifth Delimitation Commission, which has two years to finish its work. Rahul Gandhi called the exercise a fraud meant to ensure a BJP win and questioned Justice Sharma's appointment. Jairam Ramesh called it pre-cooked. Government sources said a serving CEC on the panel has been the norm.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/national/delimitation-commission-rahul-gandhi-slams-modi-shah-gyanesh-justice-sharma/article71875767.ece"
+    },
+    {
+     "headline": "India cuts UK whisky and beer duties from January 1",
+     "text": "India will start the second phase of tariff concessions under its trade pact with the UK on January 1. Basic duty on Scotch whisky falls from 25% to 23.7%, and on beer from 96.4% to 92.7%. Annual quotas for UK-made cars rise. An official said the move is unrelated to the Scotch whisky classification dispute.",
+     "source": "Hindustan Times",
+     "url": "https://hindustantimes.com/india-news/india-notifies-2nd-phase-of-uk-trade-pact-concessions-from-jan-1-cuts-tariffs-on-whisky-beer-gin-101798713879625.html"
+    },
+    {
+     "headline": "RBI coercive recovery rules to apply from January 1",
+     "text": "Minister of State for Finance Pankaj Chaudhary told the Rajya Sabha that an RBI framework against coercive loan recovery takes effect on January 1 and covers all lenders, including NBFCs. It bars threats, public humiliation, persistent calls and misleading information. He was replying to concerns about microfinance recovery in drought-hit parts of Maharashtra.",
+     "source": "Hindustan Times",
+     "url": "https://hindustantimes.com/india-news/rbi-framework-against-coercive-loan-recovery-by-microfinance-companies-from-january-1-centre-101798708485103.html"
+    },
+    {
+     "headline": "Centre appoints Chief Justices to five High Courts",
+     "text": "The Law Ministry notified new Chief Justices for five High Courts on Thursday, following Supreme Court Collegium recommendations of October 26 and November 24. Manash Ranjan Pathak goes to Gujarat, P. Sam Koshy to Delhi and Tapabrata Chakraborty to Telangana. Sudhir Singh goes to Uttarakhand and Vivek Singh Thakur to Tripura.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/national/centre-appoints-chief-justices-to-five-high-courts/article71876954.ece"
+    },
+    {
+     "headline": "Dhaka police stop march to Indian High Commission",
+     "text": "Police in Dhaka stopped hundreds of Islami Andolan Bangladesh supporters about five kilometres from the Indian High Commission on Thursday. The group was protesting against what it called Indian interference and accused New Delhi of sheltering Sheikh Hasina. India has said her return home of her own will is the obvious course. Bangladesh has said extradition is the only option.",
+     "source": "Hindustan Times",
+     "url": "https://hindustantimes.com/india-news/bangladesh-police-stop-march-to-indian-high-commission-over-sheikh-hasina-in-dhaka-101798728856573.html"
+    }
+   ]
+  },
+  {
+   "name": "World",
+   "items": [
+    {
+     "headline": "Iran says it is ready as Trump weighs new strikes",
+     "text": "Iran's foreign minister, Abbas Araghchi, said on Thursday that Iran's armed forces were \"locked and loaded\" after US media reported that President Donald Trump was considering resuming major strikes. The New York Times and Axios said Trump met advisers on Wednesday and had made no final decision. Brent crude rose more than 5% to $89.46 a barrel. Araghchi warned that strikes would endanger the whole region and undermine dialogue. The reports cited frustration over stalled talks and Iranian attacks on shipping near the Strait of Hormuz.",
+     "source": "BBC",
+     "url": "https://bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "headline": "Pakistan reports 23 soldiers and 45 fighters killed",
+     "text": "Pakistan's military said 23 soldiers and 45 fighters were killed in clashes in Balochistan and Khyber Pakhtunkhwa. Eighteen soldiers died when fighters using armed quadcopters attacked a post in Ani, north of Noshki. The Baloch Liberation Army claimed attacks on two positions. Islamabad blames Afghanistan and India for backing militants, and both deny it.",
+     "source": "Al Jazeera",
+     "url": "https://aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces?traffic_source=rss"
+    },
+    {
+     "headline": "Avalanche kills at least 31 in Kashmir's Gurez valley",
+     "text": "At least 31 people died and 25 were missing after an avalanche hit GG Sheikh village in Gurez, Indian-administered Kashmir. Chief Minister Omar Abdullah said the toll could reach about 60. Heavy snow and poor visibility stopped helicopters landing, so police were trying to reach the village on foot. Officials said 233 people had been evacuated from other vulnerable areas.",
+     "source": "BBC",
+     "url": "https://bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "headline": "Trump signs law banning Chinese cars until at least 2042",
+     "text": "President Donald Trump signed the Connected Vehicle Security Act of 2026. It bans the import, manufacture and sale of China-linked vehicles and their technologies for at least 15 years. Co-author Senator Elissa Slotkin said it protects national security. China's foreign ministry said the US had overstretched the concept of national security and that China would safeguard its rights.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/news/international/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/article71875976.ece"
+    },
+    {
+     "headline": "Oil rises more than 2% after Houthi strikes on Riyadh",
+     "text": "Oil prices rose more than 2% on Thursday after fresh Houthi strikes on Riyadh led Saudi authorities to issue a danger alert. Brent futures reached $86.33 a barrel. The alert followed a Houthi warning to evacuate Al Majdoul Tower, and authorities said the danger had passed about 10 minutes later. The Houthi-Saudi conflict is a spillover from the war on Iran.",
+     "source": "The Hindu",
+     "url": "https://thehindu.com/business/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-on-riyadh/article71875136.ece"
+    },
+    {
+     "headline": "Al Jazeera cameraman killed in drone strike in Sudan",
+     "text": "Al Jazeera said cameraman Al-Tayeb Hassan was killed when drones hit the Al-Rabwa hotel in Gedaref, eastern Sudan. The network, citing Sudanese military sources, said the drone belonged to the Rapid Support Forces, which had not commented. Hassan was the 25th Al Jazeera journalist killed on duty. Several other people at the hotel were reportedly wounded.",
+     "source": "BBC",
+     "url": "https://bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss"
+    }
+   ]
+  }
+ ],
+ "stats": {
+  "itemsRead": 402,
+  "sourcesRead": 69,
+  "sourcesFailed": [
+   "webrtcHacks",
+   "The Decoder"
+  ],
+  "from": "2026-12-30T22:52:29.527Z"
+ }
+}
